@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SRE 浏览器的支持与帮助页面：桌面网页适配、键盘与鼠标模式、冻结区域、页面工具、隐私和常见问题。">
+  <meta name="theme-color" content="#eef3fb">
+  <meta property="og:title" content="SRE 浏览器 · 支持与帮助">
+  <meta property="og:description" content="无论是老掉牙的后台页面，还是没有适配竖屏的桌面网站，或者只是在线编辑一个宽 Excel 表格，SRE 浏览器都致力成为你在 iOS 上用过的最好网页浏览辅助工具。">
+  <title>SRE 浏览器 · 支持与帮助</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f3f6fb;
+      --bg-soft: #e9eff8;
+      --surface: rgba(255, 255, 255, 0.78);
+      --surface-solid: #ffffff;
+      --ink: #10213b;
+      --muted: #5e6f86;
+      --line: rgba(16, 33, 59, 0.11);
+      --line-strong: rgba(16, 33, 59, 0.18);
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.11);
+      --teal: #0f9f9a;
+      --hero: #0c1b34;
+      --hero-ink: #f8fbff;
+      --shadow: 0 24px 70px rgba(36, 61, 108, 0.14);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --max-width: 1120px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1220;
+        --bg-soft: #101a2d;
+        --surface: rgba(18, 29, 50, 0.82);
+        --surface-solid: #121d32;
+        --ink: #ecf3ff;
+        --muted: #9dacc2;
+        --line: rgba(229, 238, 255, 0.10);
+        --line-strong: rgba(229, 238, 255, 0.18);
+        --accent: #7ca8ff;
+        --accent-soft: rgba(124, 168, 255, 0.14);
+        --teal: #5fd0c8;
+        --hero: #071020;
+        --hero-ink: #f5f9ff;
+        --shadow: 0 24px 70px rgba(0, 0, 0, 0.34);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 86px;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 2%, rgba(37, 99, 235, 0.09), transparent 30rem),
+        radial-gradient(circle at 92% 12%, rgba(15, 159, 154, 0.08), transparent 27rem),
+        var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+        "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ::selection {
+      background: rgba(37, 99, 235, 0.18);
+    }
+
+    .shell {
+      width: min(calc(100% - 40px), var(--max-width));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid transparent;
+      background: rgba(243, 246, 251, 0.84);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .site-header {
+        background: rgba(11, 18, 32, 0.84);
+      }
+    }
+
+    .nav {
+      min-height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 720;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      color: #fff;
+      background: linear-gradient(145deg, #2563eb, #0f9f9a);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 560;
+    }
+
+    .nav-links a {
+      transition: color 160ms ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--ink);
+    }
+
+    .hero {
+      padding: 74px 0 46px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(300px, 0.92fr);
+      align-items: center;
+      gap: 64px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 18px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 760;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 2px;
+      border-radius: 99px;
+      background: currentColor;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(48px, 7vw, 78px);
+      line-height: 0.98;
+      letter-spacing: -0.055em;
+      font-weight: 820;
+    }
+
+    .subhead {
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-size: clamp(17px, 2vw, 21px);
+      font-weight: 560;
+      letter-spacing: -0.015em;
+    }
+
+    .lead {
+      max-width: 40rem;
+      margin: 26px 0 0;
+      color: var(--ink);
+      font-size: clamp(17px, 2.15vw, 21px);
+      line-height: 1.78;
+      font-weight: 460;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 20px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 680;
+      transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-1px);
+    }
+
+    .button:focus-visible,
+    a:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid rgba(37, 99, 235, 0.40);
+      outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent);
+      outline-offset: 3px;
+    }
+
+    .button-primary {
+      color: #fff;
+      background: linear-gradient(135deg, #2563eb, #1667d8);
+      box-shadow: 0 14px 30px rgba(37, 99, 235, 0.24);
+    }
+
+    .button-secondary {
+      color: var(--ink);
+      background: var(--surface);
+      border-color: var(--line-strong);
+    }
+
+    .logo-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+    }
+
+    .logo-shell {
+      width: min(360px, 100%);
+    }
+
+    .logo-placeholder {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1;
+      border-radius: 88px;
+      box-shadow: var(--shadow);
+    }
+
+    .logo-caption {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.03em;
+    }
+
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin: 22px 0 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      box-shadow: 0 16px 44px rgba(36, 61, 108, 0.08);
+    }
+
+    .highlight {
+      padding: 22px 24px;
+      border-right: 1px solid var(--line);
+    }
+
+    .highlight:last-child {
+      border-right: 0;
+    }
+
+    .highlight strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 18px;
+      letter-spacing: -0.025em;
+    }
+
+    .highlight span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    section {
+      padding: 82px 0 0;
+    }
+
+    .section-heading {
+      max-width: 44rem;
+      margin-bottom: 32px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: clamp(30px, 4.5vw, 46px);
+      line-height: 1.12;
+      letter-spacing: -0.04em;
+      font-weight: 780;
+    }
+
+    .section-heading p {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      box-shadow: 0 12px 36px rgba(36, 61, 108, 0.06);
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 20px;
+      border-radius: 14px;
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .feature-icon svg {
+      width: 23px;
+      height: 23px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .card h3 {
+      margin: 0 0 9px;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.72;
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .step {
+      position: relative;
+      overflow: hidden;
+      min-height: 218px;
+      padding: 25px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+    }
+
+    .step-number {
+      display: inline-flex;
+      margin-bottom: 32px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+    }
+
+    .step h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+    }
+
+    .step p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.72;
+    }
+
+    .manual-card {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      align-items: center;
+      gap: 36px;
+      margin-top: 18px;
+      padding: 34px;
+      overflow: hidden;
+      border-radius: var(--radius-xl);
+      color: var(--hero-ink);
+      background:
+        radial-gradient(circle at 86% 10%, rgba(73, 137, 255, 0.55), transparent 19rem),
+        linear-gradient(135deg, #0c1b34, #153468);
+      box-shadow: 0 22px 54px rgba(15, 41, 89, 0.23);
+    }
+
+    .manual-card .eyebrow {
+      color: #8fc5ff;
+    }
+
+    .manual-card h3 {
+      margin: 0;
+      font-size: clamp(25px, 3.6vw, 36px);
+      line-height: 1.18;
+      letter-spacing: -0.035em;
+    }
+
+    .manual-card p {
+      margin: 14px 0 0;
+      color: rgba(240, 247, 255, 0.76);
+      font-size: 15px;
+    }
+
+    .manual-points {
+      display: grid;
+      gap: 10px;
+    }
+
+    .manual-point {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px;
+      background: rgba(255,255,255,0.07);
+      color: rgba(247, 251, 255, 0.92);
+      font-size: 13px;
+    }
+
+    .manual-point b {
+      flex: 0 0 auto;
+      color: #91c8ff;
+      font-weight: 740;
+    }
+
+    .support-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .support-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 220px;
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+    }
+
+    .support-card h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .support-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .path {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      margin-top: auto;
+      padding: 8px 12px;
+      border-radius: 10px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    details {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    summary {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-height: 62px;
+      padding: 16px 56px 16px 20px;
+      cursor: pointer;
+      list-style: none;
+      font-size: 15px;
+      font-weight: 650;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: "+";
+      position: absolute;
+      right: 20px;
+      display: grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      color: var(--accent);
+      background: var(--accent-soft);
+      font-size: 18px;
+      font-weight: 450;
+      line-height: 1;
+      transition: transform 160ms ease;
+    }
+
+    details[open] summary::after {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      padding: 0 20px 20px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.78;
+    }
+
+    .faq-answer p {
+      margin: 0;
+    }
+
+    .faq-answer code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: var(--ink);
+      background: var(--bg-soft);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.92em;
+    }
+
+    .privacy-card {
+      display: grid;
+      grid-template-columns: 0.82fr 1.18fr;
+      gap: 36px;
+      padding: 34px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      background: var(--surface);
+      box-shadow: 0 16px 48px rgba(36, 61, 108, 0.07);
+    }
+
+    .privacy-card h2 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.15;
+      letter-spacing: -0.04em;
+    }
+
+    .privacy-card > div:first-child p {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .privacy-list {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .privacy-list li {
+      display: flex;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--bg-soft);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .privacy-list li::before {
+      content: "✓";
+      flex: 0 0 auto;
+      color: var(--teal);
+      font-weight: 800;
+    }
+
+    .contact-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      margin-top: 18px;
+      padding: 30px 34px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      background: var(--surface-solid);
+      background: linear-gradient(135deg, color-mix(in srgb, var(--accent-soft) 72%, var(--surface-solid)), var(--surface-solid));
+    }
+
+    .contact-card h2 {
+      margin: 0;
+      font-size: clamp(25px, 3.5vw, 34px);
+      letter-spacing: -0.035em;
+    }
+
+    .contact-card p {
+      max-width: 43rem;
+      margin: 9px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .site-footer {
+      margin-top: 82px;
+      padding: 28px 0 40px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        padding-top: 46px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 38px;
+      }
+
+      .logo-stage {
+        order: -1;
+        align-items: flex-start;
+      }
+
+      .logo-shell {
+        width: min(360px, 78vw);
+      }
+
+      .highlights {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .highlight:nth-child(2) {
+        border-right: 0;
+      }
+
+      .highlight:nth-child(-n + 2) {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .feature-grid,
+      .support-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .guide-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .manual-card,
+      .privacy-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .shell {
+        width: min(calc(100% - 28px), var(--max-width));
+      }
+
+      .nav {
+        min-height: 58px;
+      }
+
+      .nav-links {
+        gap: 15px;
+        font-size: 12px;
+      }
+
+      .nav-links a:nth-child(2),
+      .nav-links a:nth-child(3) {
+        display: none;
+      }
+
+      .hero-grid {
+        gap: 26px;
+      }
+
+      .logo-stage {
+        align-items: center;
+      }
+
+      .logo-shell {
+        width: min(300px, 84vw);
+      }
+
+      .logo-placeholder {
+        width: 100%;
+        border-radius: 68px;
+      }
+
+      .highlights,
+      .feature-grid,
+      .guide-grid,
+      .support-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .highlight {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .highlight:last-child {
+        border-bottom: 0;
+      }
+
+      .card,
+      .step,
+      .manual-card,
+      .privacy-card,
+      .contact-card {
+        padding: 22px;
+      }
+
+      .step {
+        min-height: 0;
+      }
+
+      .step-number {
+        margin-bottom: 18px;
+      }
+
+      .contact-card,
+      .footer-row {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="shell nav">
+      <a class="brand" href="#top" aria-label="SRE 浏览器首页">
+        <span class="brand-mark" aria-hidden="true">SRE</span>
+        <span>SRE 浏览器</span>
+      </a>
+      <nav class="nav-links" aria-label="页面导航">
+        <a href="#features">功能</a>
+        <a href="#guide">使用帮助</a>
+        <a href="#faq">常见问题</a>
+        <a href="#privacy">隐私</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="shell">
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow">SRE Browser · iOS</p>
+            <h1 id="hero-title">SRE 浏览器</h1>
+            <p class="subhead">把桌面网页，装进你的手机</p>
+            <p class="lead">无论是老掉牙的后台页面，还是没有适配竖屏的桌面网站，或者只是在线编辑一个宽 Excel 表格，SRE 浏览器都致力成为你在 iOS 上用过的最好网页浏览辅助工具。</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#guide">查看使用帮助</a>
+              <a class="button button-secondary" href="#faq">浏览常见问题</a>
+            </div>
+          </div>
+
+          <div class="logo-stage" aria-label="SRE 浏览器 Logo 占位图">
+            <!-- Logo placeholder: replace this 360×360 inline SVG with the final logo asset. -->
+            <div class="logo-shell">
+              <svg class="logo-placeholder" width="360" height="360" viewBox="0 0 480 480" role="img" aria-labelledby="logo-title logo-desc">
+<defs>
+<linearGradient id="coat" gradientUnits="userSpaceOnUse" x1="160" y1="260" x2="120" y2="375">
+<stop offset="0" stop-color="#cfa47f"/>
+<stop offset="0.5" stop-color="#e1bc96"/>
+<stop offset="1" stop-color="#eac49c"/>
+</linearGradient>
+<linearGradient id="haunch" gradientUnits="userSpaceOnUse" x1="123" y1="330" x2="198" y2="370">
+<stop offset="0" stop-color="#edccac"/>
+<stop offset="0.5" stop-color="#e2bd99"/>
+<stop offset="1" stop-color="#c29876"/>
+</linearGradient>
+<linearGradient id="leg" gradientUnits="userSpaceOnUse" x1="210" y1="260" x2="201" y2="386">
+<stop offset="0" stop-color="#deb188"/>
+<stop offset="0.5" stop-color="#ebc6a1"/>
+<stop offset="1" stop-color="#f6ddc3"/>
+</linearGradient>
+<linearGradient id="chest" gradientUnits="userSpaceOnUse" x1="240" y1="260" x2="240" y2="359">
+<stop offset="0" stop-color="#dfb797"/>
+<stop offset="0.3333" stop-color="#f5ddc6"/>
+<stop offset="0.6667" stop-color="#f5dcc5"/>
+<stop offset="1" stop-color="#eecdb0"/>
+</linearGradient>
+<linearGradient id="rear" gradientUnits="userSpaceOnUse" x1="269" y1="270" x2="292" y2="394">
+<stop offset="0" stop-color="#d59f6b"/>
+<stop offset="0.3333" stop-color="#e2b88d"/>
+<stop offset="0.6667" stop-color="#ecc6a1"/>
+<stop offset="1" stop-color="#e6bb94"/>
+</linearGradient>
+<linearGradient id="paw" gradientUnits="userSpaceOnUse" x1="0" y1="381" x2="0" y2="419">
+<stop offset="0" stop-color="#eecdac"/>
+<stop offset="1" stop-color="#e2b690"/>
+</linearGradient>
+<linearGradient id="tail" gradientUnits="userSpaceOnUse" x1="0" y1="356" x2="0" y2="423">
+<stop offset="0" stop-color="#e1b68f"/>
+<stop offset="0.5" stop-color="#cda07a"/>
+<stop offset="1" stop-color="#a47a5b"/>
+</linearGradient>
+<linearGradient id="tip" gradientUnits="userSpaceOnUse" x1="122" y1="366" x2="155" y2="397">
+<stop offset="0" stop-color="#d7ab83"/>
+<stop offset="1" stop-color="#c09470"/>
+</linearGradient>
+<linearGradient id="stripe" gradientUnits="userSpaceOnUse" x1="0" y1="369" x2="0" y2="420">
+<stop offset="0" stop-color="#b98f70"/>
+<stop offset="0.5" stop-color="#a57d60"/>
+<stop offset="1" stop-color="#90694e"/>
+</linearGradient>
+<linearGradient id="ear" gradientUnits="userSpaceOnUse" x1="139" y1="88" x2="196" y2="150">
+<stop offset="0" stop-color="#e4b78e"/>
+<stop offset="0.5" stop-color="#e8be98"/>
+<stop offset="1" stop-color="#ddb28b"/>
+</linearGradient>
+<linearGradient id="lining" gradientUnits="userSpaceOnUse" x1="130" y1="70" x2="137" y2="220">
+<stop offset="0" stop-color="#f1d4b9"/>
+<stop offset="0.5" stop-color="#f1d8c2"/>
+<stop offset="1" stop-color="#f7dfc9"/>
+</linearGradient>
+<linearGradient id="inside" gradientUnits="userSpaceOnUse" x1="154" y1="109" x2="91" y2="153">
+<stop offset="0" stop-color="#d6a78b"/>
+<stop offset="0.5" stop-color="#e7bea6"/>
+<stop offset="1" stop-color="#f5d3bf"/>
+</linearGradient>
+<linearGradient id="face" gradientUnits="userSpaceOnUse" x1="0" y1="118" x2="0" y2="269">
+<stop offset="0" stop-color="#d9b08a"/>
+<stop offset="0.125" stop-color="#ddb38c"/>
+<stop offset="0.25" stop-color="#ecc69f"/>
+<stop offset="0.375" stop-color="#f2ceaa"/>
+<stop offset="0.5" stop-color="#efcba5"/>
+<stop offset="0.625" stop-color="#ecc69f"/>
+<stop offset="0.75" stop-color="#f4d1ae"/>
+<stop offset="0.875" stop-color="#f2d7bb"/>
+<stop offset="1" stop-color="#edd0b4"/>
+</linearGradient>
+<linearGradient id="brow" gradientUnits="userSpaceOnUse" x1="0" y1="119" x2="0" y2="169">
+<stop offset="0" stop-color="#b59073"/>
+<stop offset="0.5" stop-color="#cca686"/>
+<stop offset="1" stop-color="#e0ba96"/>
+</linearGradient>
+<linearGradient id="mark" gradientUnits="userSpaceOnUse" x1="0" y1="196" x2="0" y2="229">
+<stop offset="0" stop-color="#bd895e"/>
+<stop offset="1" stop-color="#d8ae84"/>
+</linearGradient>
+<linearGradient id="eye" gradientUnits="userSpaceOnUse" x1="211" y1="198" x2="201" y2="218">
+<stop offset="0" stop-color="#573b2a"/>
+<stop offset="0.5" stop-color="#78573f"/>
+<stop offset="1" stop-color="#946c4e"/>
+</linearGradient>
+<linearGradient id="cheek" gradientUnits="userSpaceOnUse" x1="0" y1="228" x2="0" y2="257">
+<stop offset="0" stop-color="#fbe9d5"/>
+<stop offset="1" stop-color="#f6dec7"/>
+</linearGradient>
+<linearGradient id="nose" gradientUnits="userSpaceOnUse" x1="0" y1="230" x2="0" y2="242">
+<stop offset="0" stop-color="#976b4e"/>
+<stop offset="1" stop-color="#805339"/>
+</linearGradient>
+<radialGradient id="glow"><stop stop-color="#ffefda"/><stop offset="1" stop-color="#ffefda" stop-opacity="0"/></radialGradient>
+<radialGradient id="shadow"><stop stop-color="#b7835d" stop-opacity=".48"/><stop offset="1" stop-color="#b7835d" stop-opacity="0"/></radialGradient>
+<pattern id="fur-grain" width="80" height="80" patternUnits="userSpaceOnUse" patternTransform="scale(.38277512)">
+<path fill="#4b2a19" opacity="0.04" d="M62 30h1v1h-1zM22 34h1v1h-1zM4 40h1v1h-1zM9 44h1v1h-1zM16 50h1v1h-1zM16 68h1v1h-1z"/>
+<path fill="#4b2a19" opacity="0.032" d="M9 1h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM2 7h1v1h-1zM12 11h1v1h-1zM17 11h1v1h-1zM20 11h1v1h-1zM13 12h1v1h-1zM21 12h1v1h-1zM46 13h1v1h-1zM8 14h1v1h-1zM63 16h1v1h-1zM4 26h1v1h-1zM64 26h1v1h-1zM58 28h1v1h-1zM2 29h1v1h-1zM3 30h1v1h-1zM18 34h1v1h-1zM26 34h1v1h-1zM35 35h1v1h-1zM28 36h1v1h-1zM68 36h1v1h-1zM39 44h1v1h-1zM51 44h1v1h-1zM52 44h1v1h-1zM51 53h1v1h-1zM19 59h1v1h-1zM18 60h1v1h-1zM68 73h1v1h-1z"/>
+<path fill="#4b2a19" opacity="0.024" d="M12 0h1v1h-1zM8 1h1v1h-1zM51 2h1v1h-1zM56 2h1v1h-1zM66 2h1v1h-1zM67 2h1v1h-1zM79 2h1v1h-1zM0 4h1v1h-1zM11 4h1v1h-1zM63 4h1v1h-1zM64 4h1v1h-1zM70 5h1v1h-1zM10 6h1v1h-1zM14 6h1v1h-1zM20 6h1v1h-1zM28 6h1v1h-1zM39 6h1v1h-1zM40 6h1v1h-1zM65 6h1v1h-1zM76 6h1v1h-1zM13 7h1v1h-1zM14 8h1v1h-1zM30 8h1v1h-1zM78 8h1v1h-1zM39 10h1v1h-1zM52 10h1v1h-1zM71 10h1v1h-1zM57 11h1v1h-1zM16 12h1v1h-1zM56 12h1v1h-1zM2 14h1v1h-1zM17 14h1v1h-1zM46 14h1v1h-1zM57 14h1v1h-1zM61 14h1v1h-1zM68 14h1v1h-1zM66 15h1v1h-1zM6 16h1v1h-1zM26 16h1v1h-1zM36 16h1v1h-1zM62 16h1v1h-1zM66 16h1v1h-1zM69 16h1v1h-1zM74 16h1v1h-1zM4 17h1v1h-1zM51 17h1v1h-1zM72 17h1v1h-1zM4 18h1v1h-1zM18 18h1v1h-1zM36 18h1v1h-1zM40 18h1v1h-1zM43 18h1v1h-1zM50 18h1v1h-1zM67 18h1v1h-1zM75 18h1v1h-1zM10 19h1v1h-1zM64 19h1v1h-1zM10 20h1v1h-1zM38 20h1v1h-1zM66 20h1v1h-1zM76 20h1v1h-1zM0 21h1v1h-1zM34 22h1v1h-1zM39 22h1v1h-1zM52 22h1v1h-1zM57 22h1v1h-1zM77 22h1v1h-1zM78 22h1v1h-1zM4 23h1v1h-1zM78 23h1v1h-1zM30 24h1v1h-1zM58 24h1v1h-1zM61 24h1v1h-1zM65 24h1v1h-1zM70 24h1v1h-1zM30 25h1v1h-1zM47 25h1v1h-1zM10 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM49 26h1v1h-1zM54 26h1v1h-1zM56 26h1v1h-1zM10 27h1v1h-1zM24 27h1v1h-1zM69 27h1v1h-1zM14 28h1v1h-1zM51 28h1v1h-1zM61 28h1v1h-1zM75 28h1v1h-1zM38 29h1v1h-1zM6 30h1v1h-1zM38 30h1v1h-1zM78 30h1v1h-1zM53 31h1v1h-1zM9 32h1v1h-1zM10 32h1v1h-1zM20 32h1v1h-1zM42 32h1v1h-1zM55 32h1v1h-1zM60 32h1v1h-1zM74 32h1v1h-1zM78 32h1v1h-1zM4 33h1v1h-1zM10 33h1v1h-1zM26 33h1v1h-1zM29 33h1v1h-1zM42 33h1v1h-1zM7 34h1v1h-1zM11 34h1v1h-1zM14 34h1v1h-1zM17 34h1v1h-1zM31 34h1v1h-1zM50 34h1v1h-1zM22 35h1v1h-1zM23 35h1v1h-1zM12 36h1v1h-1zM16 36h1v1h-1zM74 36h1v1h-1zM30 37h1v1h-1zM37 37h1v1h-1zM68 37h1v1h-1zM30 38h1v1h-1zM78 38h1v1h-1zM4 39h1v1h-1zM77 39h1v1h-1zM3 40h1v1h-1zM12 40h1v1h-1zM71 40h1v1h-1zM26 41h1v1h-1zM34 41h1v1h-1zM18 42h1v1h-1zM72 42h1v1h-1zM51 43h1v1h-1zM10 44h1v1h-1zM23 44h1v1h-1zM40 44h1v1h-1zM58 44h1v1h-1zM74 44h1v1h-1zM9 45h1v1h-1zM52 45h1v1h-1zM25 46h1v1h-1zM16 47h1v1h-1zM18 48h1v1h-1zM50 49h1v1h-1zM8 50h1v1h-1zM10 50h1v1h-1zM51 50h1v1h-1zM10 51h1v1h-1zM11 52h1v1h-1zM14 52h1v1h-1zM40 52h1v1h-1zM15 54h1v1h-1zM24 54h1v1h-1zM68 54h1v1h-1zM2 56h1v1h-1zM8 56h1v1h-1zM20 56h1v1h-1zM36 56h1v1h-1zM66 57h1v1h-1zM7 58h1v1h-1zM40 58h1v1h-1zM48 58h1v1h-1zM18 59h1v1h-1zM8 60h1v1h-1zM10 60h1v1h-1zM16 60h1v1h-1zM17 60h1v1h-1zM15 61h1v1h-1zM4 62h1v1h-1zM47 62h1v1h-1zM21 64h1v1h-1zM70 64h1v1h-1zM8 65h1v1h-1zM12 65h1v1h-1zM64 65h1v1h-1zM2 66h1v1h-1zM34 66h1v1h-1zM43 66h1v1h-1zM63 66h1v1h-1zM71 66h1v1h-1zM17 67h1v1h-1zM17 68h1v1h-1zM24 68h1v1h-1zM75 69h1v1h-1zM40 70h1v1h-1zM64 70h1v1h-1zM40 71h1v1h-1zM8 72h1v1h-1zM15 72h1v1h-1zM41 72h1v1h-1zM75 73h1v1h-1zM6 74h1v1h-1zM44 74h1v1h-1zM68 74h1v1h-1zM8 75h1v1h-1zM4 76h1v1h-1zM8 76h1v1h-1zM50 76h1v1h-1zM48 77h1v1h-1zM12 78h1v1h-1zM28 78h1v1h-1z"/>
+<path fill="#4b2a19" opacity="0.016" d="M2 0h1v1h-1zM4 0h1v1h-1zM7 0h1v1h-1zM22 0h1v1h-1zM28 0h1v1h-1zM33 0h1v1h-1zM34 0h1v1h-1zM41 0h1v1h-1zM47 0h1v1h-1zM50 0h1v1h-1zM60 0h1v1h-1zM75 0h1v1h-1zM14 1h1v1h-1zM18 1h1v1h-1zM28 1h1v1h-1zM34 1h1v1h-1zM0 2h1v1h-1zM9 2h1v1h-1zM17 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM23 2h1v1h-1zM26 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM34 2h1v1h-1zM35 2h1v1h-1zM40 2h1v1h-1zM41 2h1v1h-1zM44 2h1v1h-1zM48 2h1v1h-1zM58 2h1v1h-1zM68 2h1v1h-1zM73 2h1v1h-1zM76 2h1v1h-1zM2 3h1v1h-1zM20 3h1v1h-1zM32 3h1v1h-1zM33 3h1v1h-1zM42 3h1v1h-1zM56 3h1v1h-1zM69 3h1v1h-1zM78 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM6 4h1v1h-1zM14 4h1v1h-1zM19 4h1v1h-1zM24 4h1v1h-1zM30 4h1v1h-1zM32 4h1v1h-1zM34 4h1v1h-1zM45 4h1v1h-1zM54 4h1v1h-1zM57 4h1v1h-1zM67 4h1v1h-1zM74 4h1v1h-1zM4 5h1v1h-1zM8 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM35 5h1v1h-1zM39 5h1v1h-1zM50 5h1v1h-1zM51 5h1v1h-1zM64 5h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM21 6h1v1h-1zM24 6h1v1h-1zM46 6h1v1h-1zM55 6h1v1h-1zM58 6h1v1h-1zM68 6h1v1h-1zM72 6h1v1h-1zM75 6h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM24 7h1v1h-1zM39 7h1v1h-1zM40 7h1v1h-1zM74 7h1v1h-1zM12 8h1v1h-1zM15 8h1v1h-1zM24 8h1v1h-1zM38 8h1v1h-1zM44 8h1v1h-1zM77 8h1v1h-1zM23 9h1v1h-1zM29 9h1v1h-1zM53 9h1v1h-1zM2 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM17 10h1v1h-1zM19 10h1v1h-1zM20 10h1v1h-1zM28 10h1v1h-1zM31 10h1v1h-1zM36 10h1v1h-1zM46 10h1v1h-1zM55 10h1v1h-1zM61 10h1v1h-1zM76 10h1v1h-1zM11 11h1v1h-1zM16 11h1v1h-1zM38 11h1v1h-1zM56 11h1v1h-1zM4 12h1v1h-1zM10 12h1v1h-1zM12 12h1v1h-1zM18 12h1v1h-1zM22 12h1v1h-1zM30 12h1v1h-1zM34 12h1v1h-1zM39 12h1v1h-1zM46 12h1v1h-1zM50 12h1v1h-1zM57 12h1v1h-1zM61 12h1v1h-1zM66 12h1v1h-1zM73 12h1v1h-1zM74 12h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM9 13h1v1h-1zM22 13h1v1h-1zM33 13h1v1h-1zM5 14h1v1h-1zM10 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM25 14h1v1h-1zM30 14h1v1h-1zM38 14h1v1h-1zM45 14h1v1h-1zM51 14h1v1h-1zM54 14h1v1h-1zM63 14h1v1h-1zM67 14h1v1h-1zM72 14h1v1h-1zM73 14h1v1h-1zM6 15h1v1h-1zM14 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM29 15h1v1h-1zM62 15h1v1h-1zM73 15h1v1h-1zM13 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM31 16h1v1h-1zM34 16h1v1h-1zM37 16h1v1h-1zM55 16h1v1h-1zM79 16h1v1h-1zM0 17h1v1h-1zM8 17h1v1h-1zM22 17h1v1h-1zM36 17h1v1h-1zM50 17h1v1h-1zM52 17h1v1h-1zM58 17h1v1h-1zM0 18h1v1h-1zM1 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM26 18h1v1h-1zM35 18h1v1h-1zM45 18h1v1h-1zM51 18h1v1h-1zM53 18h1v1h-1zM61 18h1v1h-1zM68 18h1v1h-1zM73 18h1v1h-1zM74 18h1v1h-1zM11 19h1v1h-1zM44 19h1v1h-1zM53 19h1v1h-1zM56 19h1v1h-1zM2 20h1v1h-1zM9 20h1v1h-1zM11 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM30 20h1v1h-1zM31 20h1v1h-1zM55 20h1v1h-1zM62 20h1v1h-1zM65 20h1v1h-1zM69 20h1v1h-1zM2 21h1v1h-1zM12 21h1v1h-1zM27 21h1v1h-1zM31 21h1v1h-1zM34 21h1v1h-1zM35 21h1v1h-1zM38 21h1v1h-1zM55 21h1v1h-1zM56 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM4 22h1v1h-1zM18 22h1v1h-1zM22 22h1v1h-1zM26 22h1v1h-1zM47 22h1v1h-1zM51 22h1v1h-1zM60 22h1v1h-1zM67 22h1v1h-1zM71 22h1v1h-1zM72 22h1v1h-1zM79 22h1v1h-1zM0 23h1v1h-1zM25 23h1v1h-1zM31 23h1v1h-1zM43 23h1v1h-1zM57 23h1v1h-1zM60 23h1v1h-1zM77 23h1v1h-1zM2 24h1v1h-1zM13 24h1v1h-1zM18 24h1v1h-1zM20 24h1v1h-1zM29 24h1v1h-1zM32 24h1v1h-1zM35 24h1v1h-1zM38 24h1v1h-1zM39 24h1v1h-1zM42 24h1v1h-1zM44 24h1v1h-1zM59 24h1v1h-1zM6 25h1v1h-1zM29 25h1v1h-1zM42 25h1v1h-1zM48 25h1v1h-1zM55 25h1v1h-1zM67 25h1v1h-1zM9 26h1v1h-1zM15 26h1v1h-1zM19 26h1v1h-1zM25 26h1v1h-1zM30 26h1v1h-1zM31 26h1v1h-1zM37 26h1v1h-1zM42 26h1v1h-1zM46 26h1v1h-1zM48 26h1v1h-1zM52 26h1v1h-1zM55 26h1v1h-1zM57 26h1v1h-1zM63 26h1v1h-1zM71 26h1v1h-1zM0 27h1v1h-1zM9 27h1v1h-1zM23 27h1v1h-1zM53 27h1v1h-1zM76 27h1v1h-1zM2 28h1v1h-1zM5 28h1v1h-1zM16 28h1v1h-1zM25 28h1v1h-1zM32 28h1v1h-1zM34 28h1v1h-1zM35 28h1v1h-1zM37 28h1v1h-1zM38 28h1v1h-1zM40 28h1v1h-1zM50 28h1v1h-1zM52 28h1v1h-1zM65 28h1v1h-1zM68 28h1v1h-1zM69 28h1v1h-1zM74 28h1v1h-1zM1 29h1v1h-1zM14 29h1v1h-1zM15 29h1v1h-1zM16 29h1v1h-1zM25 29h1v1h-1zM31 29h1v1h-1zM47 29h1v1h-1zM61 29h1v1h-1zM62 29h1v1h-1zM75 29h1v1h-1zM79 29h1v1h-1zM12 30h1v1h-1zM16 30h1v1h-1zM17 30h1v1h-1zM20 30h1v1h-1zM26 30h1v1h-1zM58 30h1v1h-1zM63 30h1v1h-1zM66 30h1v1h-1zM73 30h1v1h-1zM12 31h1v1h-1zM17 31h1v1h-1zM34 31h1v1h-1zM37 31h1v1h-1zM48 31h1v1h-1zM62 31h1v1h-1zM77 31h1v1h-1zM78 31h1v1h-1zM0 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM15 32h1v1h-1zM21 32h1v1h-1zM33 32h1v1h-1zM36 32h1v1h-1zM43 32h1v1h-1zM44 32h1v1h-1zM49 32h1v1h-1zM52 32h1v1h-1zM54 32h1v1h-1zM58 32h1v1h-1zM59 32h1v1h-1zM62 32h1v1h-1zM65 32h1v1h-1zM70 32h1v1h-1zM71 32h1v1h-1zM79 32h1v1h-1zM3 33h1v1h-1zM6 33h1v1h-1zM20 33h1v1h-1zM51 33h1v1h-1zM59 33h1v1h-1zM60 33h1v1h-1zM4 34h1v1h-1zM21 34h1v1h-1zM27 34h1v1h-1zM30 34h1v1h-1zM45 34h1v1h-1zM55 34h1v1h-1zM58 34h1v1h-1zM68 34h1v1h-1zM79 34h1v1h-1zM28 35h1v1h-1zM36 35h1v1h-1zM64 35h1v1h-1zM68 35h1v1h-1zM0 36h1v1h-1zM6 36h1v1h-1zM19 36h1v1h-1zM34 36h1v1h-1zM36 36h1v1h-1zM40 36h1v1h-1zM55 36h1v1h-1zM62 36h1v1h-1zM63 36h1v1h-1zM69 36h1v1h-1zM71 36h1v1h-1zM77 36h1v1h-1zM12 37h1v1h-1zM34 37h1v1h-1zM65 37h1v1h-1zM0 38h1v1h-1zM1 38h1v1h-1zM4 38h1v1h-1zM5 38h1v1h-1zM13 38h1v1h-1zM16 38h1v1h-1zM17 38h1v1h-1zM32 38h1v1h-1zM45 38h1v1h-1zM46 38h1v1h-1zM50 38h1v1h-1zM52 38h1v1h-1zM57 38h1v1h-1zM58 38h1v1h-1zM69 38h1v1h-1zM73 38h1v1h-1zM79 38h1v1h-1zM0 39h1v1h-1zM5 39h1v1h-1zM21 39h1v1h-1zM22 39h1v1h-1zM28 39h1v1h-1zM32 39h1v1h-1zM40 39h1v1h-1zM45 39h1v1h-1zM46 39h1v1h-1zM57 39h1v1h-1zM78 39h1v1h-1zM14 40h1v1h-1zM44 40h1v1h-1zM47 40h1v1h-1zM56 40h1v1h-1zM79 40h1v1h-1zM3 41h1v1h-1zM14 41h1v1h-1zM18 41h1v1h-1zM19 41h1v1h-1zM38 41h1v1h-1zM62 41h1v1h-1zM2 42h1v1h-1zM19 42h1v1h-1zM20 42h1v1h-1zM25 42h1v1h-1zM26 42h1v1h-1zM31 42h1v1h-1zM34 42h1v1h-1zM35 42h1v1h-1zM36 42h1v1h-1zM61 42h1v1h-1zM69 42h1v1h-1zM73 42h1v1h-1zM17 43h1v1h-1zM18 43h1v1h-1zM21 44h1v1h-1zM24 44h1v1h-1zM50 44h1v1h-1zM59 44h1v1h-1zM79 44h1v1h-1zM10 45h1v1h-1zM22 45h1v1h-1zM23 45h1v1h-1zM27 45h1v1h-1zM39 45h1v1h-1zM40 45h1v1h-1zM57 45h1v1h-1zM74 45h1v1h-1zM0 46h1v1h-1zM1 46h1v1h-1zM4 46h1v1h-1zM6 46h1v1h-1zM8 46h1v1h-1zM10 46h1v1h-1zM15 46h1v1h-1zM22 46h1v1h-1zM26 46h1v1h-1zM28 46h1v1h-1zM29 46h1v1h-1zM37 46h1v1h-1zM38 46h1v1h-1zM41 46h1v1h-1zM53 46h1v1h-1zM56 46h1v1h-1zM60 46h1v1h-1zM61 46h1v1h-1zM56 47h1v1h-1zM73 47h1v1h-1zM6 48h1v1h-1zM7 48h1v1h-1zM12 48h1v1h-1zM26 48h1v1h-1zM37 48h1v1h-1zM43 48h1v1h-1zM44 48h1v1h-1zM57 48h1v1h-1zM65 48h1v1h-1zM15 49h1v1h-1zM31 49h1v1h-1zM38 49h1v1h-1zM44 49h1v1h-1zM51 49h1v1h-1zM2 50h1v1h-1zM9 50h1v1h-1zM28 50h1v1h-1zM31 50h1v1h-1zM32 50h1v1h-1zM33 50h1v1h-1zM34 50h1v1h-1zM36 50h1v1h-1zM42 50h1v1h-1zM45 50h1v1h-1zM48 50h1v1h-1zM50 50h1v1h-1zM52 50h1v1h-1zM56 50h1v1h-1zM67 50h1v1h-1zM72 50h1v1h-1zM75 50h1v1h-1zM6 51h1v1h-1zM7 51h1v1h-1zM16 51h1v1h-1zM33 51h1v1h-1zM52 51h1v1h-1zM56 51h1v1h-1zM57 51h1v1h-1zM72 51h1v1h-1zM0 52h1v1h-1zM6 52h1v1h-1zM8 52h1v1h-1zM20 52h1v1h-1zM22 52h1v1h-1zM26 52h1v1h-1zM46 52h1v1h-1zM47 52h1v1h-1zM52 52h1v1h-1zM56 52h1v1h-1zM57 52h1v1h-1zM62 52h1v1h-1zM69 52h1v1h-1zM70 52h1v1h-1zM74 52h1v1h-1zM77 52h1v1h-1zM2 53h1v1h-1zM31 53h1v1h-1zM32 53h1v1h-1zM46 53h1v1h-1zM52 53h1v1h-1zM56 53h1v1h-1zM68 53h1v1h-1zM4 54h1v1h-1zM12 54h1v1h-1zM16 54h1v1h-1zM18 54h1v1h-1zM19 54h1v1h-1zM33 54h1v1h-1zM46 54h1v1h-1zM47 54h1v1h-1zM50 54h1v1h-1zM52 54h1v1h-1zM60 54h1v1h-1zM63 54h1v1h-1zM67 54h1v1h-1zM69 54h1v1h-1zM0 55h1v1h-1zM1 55h1v1h-1zM12 55h1v1h-1zM20 55h1v1h-1zM21 55h1v1h-1zM73 55h1v1h-1zM75 55h1v1h-1zM16 56h1v1h-1zM17 56h1v1h-1zM18 56h1v1h-1zM28 56h1v1h-1zM37 56h1v1h-1zM42 56h1v1h-1zM77 56h1v1h-1zM10 57h1v1h-1zM28 57h1v1h-1zM36 57h1v1h-1zM47 57h1v1h-1zM55 57h1v1h-1zM65 57h1v1h-1zM0 58h1v1h-1zM24 58h1v1h-1zM26 58h1v1h-1zM49 58h1v1h-1zM54 58h1v1h-1zM70 58h1v1h-1zM8 59h1v1h-1zM23 59h1v1h-1zM4 60h1v1h-1zM9 60h1v1h-1zM30 60h1v1h-1zM42 60h1v1h-1zM61 60h1v1h-1zM70 60h1v1h-1zM71 60h1v1h-1zM76 60h1v1h-1zM10 61h1v1h-1zM12 61h1v1h-1zM16 61h1v1h-1zM30 61h1v1h-1zM46 61h1v1h-1zM62 61h1v1h-1zM71 61h1v1h-1zM75 61h1v1h-1zM22 62h1v1h-1zM29 62h1v1h-1zM44 62h1v1h-1zM45 62h1v1h-1zM52 62h1v1h-1zM53 62h1v1h-1zM63 62h1v1h-1zM67 62h1v1h-1zM71 62h1v1h-1zM75 62h1v1h-1zM17 63h1v1h-1zM18 63h1v1h-1zM53 63h1v1h-1zM5 64h1v1h-1zM8 64h1v1h-1zM26 64h1v1h-1zM38 64h1v1h-1zM48 64h1v1h-1zM54 64h1v1h-1zM57 64h1v1h-1zM69 64h1v1h-1zM73 64h1v1h-1zM75 64h1v1h-1zM2 65h1v1h-1zM11 65h1v1h-1zM34 65h1v1h-1zM38 65h1v1h-1zM42 65h1v1h-1zM70 65h1v1h-1zM75 65h1v1h-1zM4 66h1v1h-1zM12 66h1v1h-1zM13 66h1v1h-1zM18 66h1v1h-1zM20 66h1v1h-1zM42 66h1v1h-1zM46 66h1v1h-1zM50 66h1v1h-1zM64 66h1v1h-1zM1 67h1v1h-1zM20 67h1v1h-1zM26 67h1v1h-1zM42 67h1v1h-1zM53 67h1v1h-1zM60 67h1v1h-1zM71 67h1v1h-1zM72 67h1v1h-1zM25 68h1v1h-1zM26 68h1v1h-1zM53 68h1v1h-1zM58 68h1v1h-1zM61 68h1v1h-1zM66 68h1v1h-1zM72 68h1v1h-1zM75 68h1v1h-1zM16 69h1v1h-1zM38 69h1v1h-1zM40 69h1v1h-1zM64 69h1v1h-1zM65 69h1v1h-1zM71 69h1v1h-1zM0 70h1v1h-1zM21 70h1v1h-1zM30 70h1v1h-1zM46 70h1v1h-1zM56 70h1v1h-1zM71 70h1v1h-1zM76 70h1v1h-1zM4 71h1v1h-1zM21 71h1v1h-1zM29 71h1v1h-1zM36 71h1v1h-1zM54 71h1v1h-1zM14 72h1v1h-1zM17 72h1v1h-1zM20 72h1v1h-1zM26 72h1v1h-1zM28 72h1v1h-1zM36 72h1v1h-1zM46 72h1v1h-1zM54 72h1v1h-1zM55 72h1v1h-1zM71 72h1v1h-1zM76 72h1v1h-1zM2 73h1v1h-1zM15 73h1v1h-1zM22 73h1v1h-1zM28 73h1v1h-1zM36 73h1v1h-1zM38 73h1v1h-1zM41 73h1v1h-1zM67 73h1v1h-1zM69 73h1v1h-1zM16 74h1v1h-1zM45 74h1v1h-1zM58 74h1v1h-1zM64 74h1v1h-1zM67 74h1v1h-1zM71 74h1v1h-1zM74 74h1v1h-1zM4 75h1v1h-1zM5 75h1v1h-1zM29 75h1v1h-1zM34 75h1v1h-1zM55 75h1v1h-1zM64 75h1v1h-1zM2 76h1v1h-1zM18 76h1v1h-1zM22 76h1v1h-1zM22 77h1v1h-1zM34 77h1v1h-1zM38 77h1v1h-1zM47 77h1v1h-1zM49 77h1v1h-1zM50 77h1v1h-1zM0 78h1v1h-1zM20 78h1v1h-1zM30 78h1v1h-1zM36 78h1v1h-1zM44 78h1v1h-1zM45 78h1v1h-1zM60 78h1v1h-1zM12 79h1v1h-1zM30 79h1v1h-1zM42 79h1v1h-1zM43 79h1v1h-1zM60 79h1v1h-1z"/>
+<path fill="#4b2a19" opacity="0.008" d="M11 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM25 0h1v1h-1zM27 0h1v1h-1zM32 0h1v1h-1zM38 0h1v1h-1zM46 0h1v1h-1zM52 0h1v1h-1zM58 0h1v1h-1zM59 0h1v1h-1zM62 0h1v1h-1zM63 0h1v1h-1zM65 0h1v1h-1zM68 0h1v1h-1zM69 0h1v1h-1zM71 0h1v1h-1zM74 0h1v1h-1zM77 0h1v1h-1zM78 0h1v1h-1zM0 1h1v1h-1zM22 1h1v1h-1zM26 1h1v1h-1zM39 1h1v1h-1zM40 1h1v1h-1zM45 1h1v1h-1zM50 1h1v1h-1zM60 1h1v1h-1zM63 1h1v1h-1zM67 1h1v1h-1zM78 1h1v1h-1zM1 2h1v1h-1zM3 2h1v1h-1zM5 2h1v1h-1zM14 2h1v1h-1zM24 2h1v1h-1zM36 2h1v1h-1zM38 2h1v1h-1zM39 2h1v1h-1zM49 2h1v1h-1zM50 2h1v1h-1zM61 2h1v1h-1zM74 2h1v1h-1zM77 2h1v1h-1zM1 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM10 3h1v1h-1zM13 3h1v1h-1zM17 3h1v1h-1zM23 3h1v1h-1zM29 3h1v1h-1zM31 3h1v1h-1zM34 3h1v1h-1zM36 3h1v1h-1zM43 3h1v1h-1zM44 3h1v1h-1zM50 3h1v1h-1zM55 3h1v1h-1zM66 3h1v1h-1zM68 3h1v1h-1zM72 3h1v1h-1zM1 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM22 4h1v1h-1zM35 4h1v1h-1zM37 4h1v1h-1zM42 4h1v1h-1zM43 4h1v1h-1zM44 4h1v1h-1zM47 4h1v1h-1zM50 4h1v1h-1zM52 4h1v1h-1zM53 4h1v1h-1zM55 4h1v1h-1zM59 4h1v1h-1zM60 4h1v1h-1zM75 4h1v1h-1zM78 4h1v1h-1zM19 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM45 5h1v1h-1zM54 5h1v1h-1zM56 5h1v1h-1zM57 5h1v1h-1zM58 5h1v1h-1zM69 5h1v1h-1zM72 5h1v1h-1zM73 5h1v1h-1zM76 5h1v1h-1zM5 6h1v1h-1zM9 6h1v1h-1zM11 6h1v1h-1zM13 6h1v1h-1zM16 6h1v1h-1zM27 6h1v1h-1zM29 6h1v1h-1zM31 6h1v1h-1zM34 6h1v1h-1zM43 6h1v1h-1zM48 6h1v1h-1zM49 6h1v1h-1zM50 6h1v1h-1zM51 6h1v1h-1zM52 6h1v1h-1zM53 6h1v1h-1zM56 6h1v1h-1zM66 6h1v1h-1zM0 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM12 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM20 7h1v1h-1zM23 7h1v1h-1zM28 7h1v1h-1zM33 7h1v1h-1zM34 7h1v1h-1zM44 7h1v1h-1zM45 7h1v1h-1zM49 7h1v1h-1zM68 7h1v1h-1zM78 7h1v1h-1zM79 7h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM18 8h1v1h-1zM22 8h1v1h-1zM25 8h1v1h-1zM29 8h1v1h-1zM32 8h1v1h-1zM33 8h1v1h-1zM34 8h1v1h-1zM35 8h1v1h-1zM41 8h1v1h-1zM45 8h1v1h-1zM50 8h1v1h-1zM51 8h1v1h-1zM57 8h1v1h-1zM60 8h1v1h-1zM61 8h1v1h-1zM63 8h1v1h-1zM66 8h1v1h-1zM69 8h1v1h-1zM72 8h1v1h-1zM73 8h1v1h-1zM2 9h1v1h-1zM8 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM22 9h1v1h-1zM30 9h1v1h-1zM43 9h1v1h-1zM44 9h1v1h-1zM47 9h1v1h-1zM51 9h1v1h-1zM52 9h1v1h-1zM54 9h1v1h-1zM59 9h1v1h-1zM60 9h1v1h-1zM65 9h1v1h-1zM71 9h1v1h-1zM0 10h1v1h-1zM3 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM22 10h1v1h-1zM25 10h1v1h-1zM30 10h1v1h-1zM37 10h1v1h-1zM42 10h1v1h-1zM49 10h1v1h-1zM51 10h1v1h-1zM53 10h1v1h-1zM56 10h1v1h-1zM58 10h1v1h-1zM60 10h1v1h-1zM64 10h1v1h-1zM65 10h1v1h-1zM67 10h1v1h-1zM70 10h1v1h-1zM72 10h1v1h-1zM73 10h1v1h-1zM79 10h1v1h-1zM0 11h1v1h-1zM4 11h1v1h-1zM18 11h1v1h-1zM34 11h1v1h-1zM40 11h1v1h-1zM41 11h1v1h-1zM45 11h1v1h-1zM52 11h1v1h-1zM55 11h1v1h-1zM61 11h1v1h-1zM64 11h1v1h-1zM72 11h1v1h-1zM73 11h1v1h-1zM3 12h1v1h-1zM6 12h1v1h-1zM9 12h1v1h-1zM11 12h1v1h-1zM19 12h1v1h-1zM24 12h1v1h-1zM26 12h1v1h-1zM33 12h1v1h-1zM36 12h1v1h-1zM38 12h1v1h-1zM40 12h1v1h-1zM53 12h1v1h-1zM58 12h1v1h-1zM62 12h1v1h-1zM65 12h1v1h-1zM69 12h1v1h-1zM70 12h1v1h-1zM75 12h1v1h-1zM77 12h1v1h-1zM78 12h1v1h-1zM79 12h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM12 13h1v1h-1zM18 13h1v1h-1zM21 13h1v1h-1zM23 13h1v1h-1zM24 13h1v1h-1zM30 13h1v1h-1zM31 13h1v1h-1zM32 13h1v1h-1zM34 13h1v1h-1zM39 13h1v1h-1zM45 13h1v1h-1zM50 13h1v1h-1zM53 13h1v1h-1zM56 13h1v1h-1zM62 13h1v1h-1zM74 13h1v1h-1zM4 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM16 14h1v1h-1zM20 14h1v1h-1zM24 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM32 14h1v1h-1zM35 14h1v1h-1zM41 14h1v1h-1zM50 14h1v1h-1zM52 14h1v1h-1zM62 14h1v1h-1zM71 14h1v1h-1zM75 14h1v1h-1zM78 14h1v1h-1zM79 14h1v1h-1zM0 15h1v1h-1zM4 15h1v1h-1zM11 15h1v1h-1zM15 15h1v1h-1zM26 15h1v1h-1zM30 15h1v1h-1zM35 15h1v1h-1zM42 15h1v1h-1zM46 15h1v1h-1zM48 15h1v1h-1zM53 15h1v1h-1zM57 15h1v1h-1zM60 15h1v1h-1zM61 15h1v1h-1zM67 15h1v1h-1zM68 15h1v1h-1zM77 15h1v1h-1zM78 15h1v1h-1zM0 16h1v1h-1zM5 16h1v1h-1zM12 16h1v1h-1zM14 16h1v1h-1zM17 16h1v1h-1zM22 16h1v1h-1zM30 16h1v1h-1zM41 16h1v1h-1zM42 16h1v1h-1zM43 16h1v1h-1zM44 16h1v1h-1zM47 16h1v1h-1zM52 16h1v1h-1zM56 16h1v1h-1zM58 16h1v1h-1zM59 16h1v1h-1zM60 16h1v1h-1zM65 16h1v1h-1zM68 16h1v1h-1zM75 16h1v1h-1zM3 17h1v1h-1zM13 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM27 17h1v1h-1zM31 17h1v1h-1zM40 17h1v1h-1zM41 17h1v1h-1zM42 17h1v1h-1zM44 17h1v1h-1zM47 17h1v1h-1zM59 17h1v1h-1zM62 17h1v1h-1zM71 17h1v1h-1zM7 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM22 18h1v1h-1zM24 18h1v1h-1zM32 18h1v1h-1zM39 18h1v1h-1zM42 18h1v1h-1zM52 18h1v1h-1zM56 18h1v1h-1zM58 18h1v1h-1zM60 18h1v1h-1zM65 18h1v1h-1zM66 18h1v1h-1zM72 18h1v1h-1zM78 18h1v1h-1zM9 19h1v1h-1zM16 19h1v1h-1zM25 19h1v1h-1zM26 19h1v1h-1zM29 19h1v1h-1zM32 19h1v1h-1zM39 19h1v1h-1zM40 19h1v1h-1zM49 19h1v1h-1zM57 19h1v1h-1zM61 19h1v1h-1zM62 19h1v1h-1zM63 19h1v1h-1zM65 19h1v1h-1zM69 19h1v1h-1zM75 19h1v1h-1zM79 19h1v1h-1zM8 20h1v1h-1zM12 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM26 20h1v1h-1zM28 20h1v1h-1zM37 20h1v1h-1zM42 20h1v1h-1zM45 20h1v1h-1zM48 20h1v1h-1zM56 20h1v1h-1zM58 20h1v1h-1zM61 20h1v1h-1zM63 20h1v1h-1zM68 20h1v1h-1zM70 20h1v1h-1zM71 20h1v1h-1zM75 20h1v1h-1zM1 21h1v1h-1zM6 21h1v1h-1zM13 21h1v1h-1zM18 21h1v1h-1zM23 21h1v1h-1zM28 21h1v1h-1zM36 21h1v1h-1zM37 21h1v1h-1zM45 21h1v1h-1zM48 21h1v1h-1zM61 21h1v1h-1zM62 21h1v1h-1zM70 21h1v1h-1zM73 21h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM5 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM10 22h1v1h-1zM19 22h1v1h-1zM24 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM29 22h1v1h-1zM33 22h1v1h-1zM36 22h1v1h-1zM43 22h1v1h-1zM44 22h1v1h-1zM48 22h1v1h-1zM54 22h1v1h-1zM55 22h1v1h-1zM56 22h1v1h-1zM61 22h1v1h-1zM66 22h1v1h-1zM76 22h1v1h-1zM14 23h1v1h-1zM16 23h1v1h-1zM20 23h1v1h-1zM30 23h1v1h-1zM33 23h1v1h-1zM34 23h1v1h-1zM39 23h1v1h-1zM44 23h1v1h-1zM49 23h1v1h-1zM58 23h1v1h-1zM71 23h1v1h-1zM72 23h1v1h-1zM0 24h1v1h-1zM3 24h1v1h-1zM7 24h1v1h-1zM9 24h1v1h-1zM14 24h1v1h-1zM16 24h1v1h-1zM21 24h1v1h-1zM33 24h1v1h-1zM34 24h1v1h-1zM45 24h1v1h-1zM51 24h1v1h-1zM53 24h1v1h-1zM54 24h1v1h-1zM66 24h1v1h-1zM67 24h1v1h-1zM71 24h1v1h-1zM73 24h1v1h-1zM76 24h1v1h-1zM79 24h1v1h-1zM2 25h1v1h-1zM8 25h1v1h-1zM10 25h1v1h-1zM11 25h1v1h-1zM14 25h1v1h-1zM22 25h1v1h-1zM26 25h1v1h-1zM35 25h1v1h-1zM46 25h1v1h-1zM54 25h1v1h-1zM56 25h1v1h-1zM64 25h1v1h-1zM66 25h1v1h-1zM2 26h1v1h-1zM5 26h1v1h-1zM8 26h1v1h-1zM12 26h1v1h-1zM13 26h1v1h-1zM18 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM36 26h1v1h-1zM41 26h1v1h-1zM43 26h1v1h-1zM44 26h1v1h-1zM53 26h1v1h-1zM60 26h1v1h-1zM67 26h1v1h-1zM68 26h1v1h-1zM74 26h1v1h-1zM75 26h1v1h-1zM77 26h1v1h-1zM4 27h1v1h-1zM6 27h1v1h-1zM22 27h1v1h-1zM26 27h1v1h-1zM31 27h1v1h-1zM36 27h1v1h-1zM38 27h1v1h-1zM42 27h1v1h-1zM44 27h1v1h-1zM50 27h1v1h-1zM54 27h1v1h-1zM60 27h1v1h-1zM63 27h1v1h-1zM68 27h1v1h-1zM70 27h1v1h-1zM8 28h1v1h-1zM9 28h1v1h-1zM10 28h1v1h-1zM15 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM24 28h1v1h-1zM26 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM30 28h1v1h-1zM43 28h1v1h-1zM59 28h1v1h-1zM60 28h1v1h-1zM62 28h1v1h-1zM70 28h1v1h-1zM71 28h1v1h-1zM78 28h1v1h-1zM18 29h1v1h-1zM21 29h1v1h-1zM22 29h1v1h-1zM34 29h1v1h-1zM46 29h1v1h-1zM52 29h1v1h-1zM57 29h1v1h-1zM71 29h1v1h-1zM0 30h1v1h-1zM8 30h1v1h-1zM9 30h1v1h-1zM13 30h1v1h-1zM14 30h1v1h-1zM19 30h1v1h-1zM23 30h1v1h-1zM32 30h1v1h-1zM37 30h1v1h-1zM41 30h1v1h-1zM46 30h1v1h-1zM47 30h1v1h-1zM48 30h1v1h-1zM49 30h1v1h-1zM52 30h1v1h-1zM54 30h1v1h-1zM56 30h1v1h-1zM57 30h1v1h-1zM69 30h1v1h-1zM72 30h1v1h-1zM79 30h1v1h-1zM0 31h1v1h-1zM2 31h1v1h-1zM8 31h1v1h-1zM9 31h1v1h-1zM14 31h1v1h-1zM20 31h1v1h-1zM24 31h1v1h-1zM26 31h1v1h-1zM38 31h1v1h-1zM42 31h1v1h-1zM44 31h1v1h-1zM52 31h1v1h-1zM58 31h1v1h-1zM59 31h1v1h-1zM64 31h1v1h-1zM65 31h1v1h-1zM72 31h1v1h-1zM74 31h1v1h-1zM75 31h1v1h-1zM2 32h1v1h-1zM13 32h1v1h-1zM24 32h1v1h-1zM30 32h1v1h-1zM32 32h1v1h-1zM38 32h1v1h-1zM39 32h1v1h-1zM41 32h1v1h-1zM47 32h1v1h-1zM53 32h1v1h-1zM61 32h1v1h-1zM63 32h1v1h-1zM64 32h1v1h-1zM73 32h1v1h-1zM75 32h1v1h-1zM77 32h1v1h-1zM2 33h1v1h-1zM14 33h1v1h-1zM16 33h1v1h-1zM18 33h1v1h-1zM22 33h1v1h-1zM25 33h1v1h-1zM30 33h1v1h-1zM33 33h1v1h-1zM34 33h1v1h-1zM41 33h1v1h-1zM63 33h1v1h-1zM66 33h1v1h-1zM69 33h1v1h-1zM78 33h1v1h-1zM79 33h1v1h-1zM1 34h1v1h-1zM2 34h1v1h-1zM6 34h1v1h-1zM10 34h1v1h-1zM23 34h1v1h-1zM25 34h1v1h-1zM37 34h1v1h-1zM40 34h1v1h-1zM41 34h1v1h-1zM42 34h1v1h-1zM49 34h1v1h-1zM53 34h1v1h-1zM61 34h1v1h-1zM67 34h1v1h-1zM69 34h1v1h-1zM1 35h1v1h-1zM11 35h1v1h-1zM18 35h1v1h-1zM24 35h1v1h-1zM27 35h1v1h-1zM31 35h1v1h-1zM34 35h1v1h-1zM53 35h1v1h-1zM57 35h1v1h-1zM67 35h1v1h-1zM73 35h1v1h-1zM2 36h1v1h-1zM11 36h1v1h-1zM18 36h1v1h-1zM20 36h1v1h-1zM22 36h1v1h-1zM29 36h1v1h-1zM32 36h1v1h-1zM33 36h1v1h-1zM35 36h1v1h-1zM37 36h1v1h-1zM42 36h1v1h-1zM43 36h1v1h-1zM46 36h1v1h-1zM48 36h1v1h-1zM51 36h1v1h-1zM54 36h1v1h-1zM56 36h1v1h-1zM58 36h1v1h-1zM59 36h1v1h-1zM64 36h1v1h-1zM65 36h1v1h-1zM67 36h1v1h-1zM72 36h1v1h-1zM2 37h1v1h-1zM16 37h1v1h-1zM18 37h1v1h-1zM20 37h1v1h-1zM36 37h1v1h-1zM44 37h1v1h-1zM52 37h1v1h-1zM54 37h1v1h-1zM59 37h1v1h-1zM62 37h1v1h-1zM71 37h1v1h-1zM74 37h1v1h-1zM77 37h1v1h-1zM79 37h1v1h-1zM8 38h1v1h-1zM10 38h1v1h-1zM14 38h1v1h-1zM18 38h1v1h-1zM23 38h1v1h-1zM26 38h1v1h-1zM27 38h1v1h-1zM31 38h1v1h-1zM34 38h1v1h-1zM35 38h1v1h-1zM36 38h1v1h-1zM38 38h1v1h-1zM41 38h1v1h-1zM51 38h1v1h-1zM53 38h1v1h-1zM60 38h1v1h-1zM63 38h1v1h-1zM64 38h1v1h-1zM66 38h1v1h-1zM67 38h1v1h-1zM70 38h1v1h-1zM72 38h1v1h-1zM1 39h1v1h-1zM12 39h1v1h-1zM24 39h1v1h-1zM52 39h1v1h-1zM64 39h1v1h-1zM70 39h1v1h-1zM6 40h1v1h-1zM9 40h1v1h-1zM13 40h1v1h-1zM20 40h1v1h-1zM22 40h1v1h-1zM25 40h1v1h-1zM33 40h1v1h-1zM36 40h1v1h-1zM38 40h1v1h-1zM39 40h1v1h-1zM40 40h1v1h-1zM41 40h1v1h-1zM46 40h1v1h-1zM48 40h1v1h-1zM50 40h1v1h-1zM51 40h1v1h-1zM53 40h1v1h-1zM58 40h1v1h-1zM59 40h1v1h-1zM64 40h1v1h-1zM65 40h1v1h-1zM70 40h1v1h-1zM74 40h1v1h-1zM76 40h1v1h-1zM77 40h1v1h-1zM4 41h1v1h-1zM6 41h1v1h-1zM8 41h1v1h-1zM10 41h1v1h-1zM11 41h1v1h-1zM15 41h1v1h-1zM23 41h1v1h-1zM27 41h1v1h-1zM35 41h1v1h-1zM44 41h1v1h-1zM47 41h1v1h-1zM50 41h1v1h-1zM56 41h1v1h-1zM67 41h1v1h-1zM68 41h1v1h-1zM71 41h1v1h-1zM72 41h1v1h-1zM0 42h1v1h-1zM4 42h1v1h-1zM7 42h1v1h-1zM8 42h1v1h-1zM12 42h1v1h-1zM27 42h1v1h-1zM28 42h1v1h-1zM33 42h1v1h-1zM37 42h1v1h-1zM39 42h1v1h-1zM42 42h1v1h-1zM45 42h1v1h-1zM51 42h1v1h-1zM56 42h1v1h-1zM57 42h1v1h-1zM62 42h1v1h-1zM65 42h1v1h-1zM66 42h1v1h-1zM67 42h1v1h-1zM76 42h1v1h-1zM77 42h1v1h-1zM0 43h1v1h-1zM9 43h1v1h-1zM12 43h1v1h-1zM20 43h1v1h-1zM21 43h1v1h-1zM28 43h1v1h-1zM29 43h1v1h-1zM36 43h1v1h-1zM39 43h1v1h-1zM50 43h1v1h-1zM57 43h1v1h-1zM65 43h1v1h-1zM72 43h1v1h-1zM73 43h1v1h-1zM0 44h1v1h-1zM8 44h1v1h-1zM13 44h1v1h-1zM16 44h1v1h-1zM18 44h1v1h-1zM19 44h1v1h-1zM22 44h1v1h-1zM32 44h1v1h-1zM35 44h1v1h-1zM42 44h1v1h-1zM44 44h1v1h-1zM46 44h1v1h-1zM47 44h1v1h-1zM48 44h1v1h-1zM53 44h1v1h-1zM57 44h1v1h-1zM62 44h1v1h-1zM65 44h1v1h-1zM66 44h1v1h-1zM67 44h1v1h-1zM73 44h1v1h-1zM75 44h1v1h-1zM77 44h1v1h-1zM78 44h1v1h-1zM2 45h1v1h-1zM6 45h1v1h-1zM7 45h1v1h-1zM13 45h1v1h-1zM14 45h1v1h-1zM24 45h1v1h-1zM30 45h1v1h-1zM31 45h1v1h-1zM38 45h1v1h-1zM45 45h1v1h-1zM49 45h1v1h-1zM58 45h1v1h-1zM67 45h1v1h-1zM70 45h1v1h-1zM71 45h1v1h-1zM3 46h1v1h-1zM5 46h1v1h-1zM11 46h1v1h-1zM14 46h1v1h-1zM24 46h1v1h-1zM42 46h1v1h-1zM48 46h1v1h-1zM49 46h1v1h-1zM59 46h1v1h-1zM64 46h1v1h-1zM65 46h1v1h-1zM66 46h1v1h-1zM68 46h1v1h-1zM69 46h1v1h-1zM70 46h1v1h-1zM71 46h1v1h-1zM73 46h1v1h-1zM75 46h1v1h-1zM79 46h1v1h-1zM0 47h1v1h-1zM5 47h1v1h-1zM6 47h1v1h-1zM14 47h1v1h-1zM19 47h1v1h-1zM24 47h1v1h-1zM25 47h1v1h-1zM26 47h1v1h-1zM33 47h1v1h-1zM37 47h1v1h-1zM38 47h1v1h-1zM42 47h1v1h-1zM43 47h1v1h-1zM48 47h1v1h-1zM54 47h1v1h-1zM70 47h1v1h-1zM77 47h1v1h-1zM5 48h1v1h-1zM15 48h1v1h-1zM17 48h1v1h-1zM20 48h1v1h-1zM21 48h1v1h-1zM22 48h1v1h-1zM23 48h1v1h-1zM36 48h1v1h-1zM38 48h1v1h-1zM48 48h1v1h-1zM49 48h1v1h-1zM54 48h1v1h-1zM55 48h1v1h-1zM66 48h1v1h-1zM68 48h1v1h-1zM70 48h1v1h-1zM75 48h1v1h-1zM76 48h1v1h-1zM78 48h1v1h-1zM79 48h1v1h-1zM8 49h1v1h-1zM9 49h1v1h-1zM12 49h1v1h-1zM18 49h1v1h-1zM24 49h1v1h-1zM30 49h1v1h-1zM32 49h1v1h-1zM39 49h1v1h-1zM43 49h1v1h-1zM47 49h1v1h-1zM60 49h1v1h-1zM62 49h1v1h-1zM63 49h1v1h-1zM65 49h1v1h-1zM66 49h1v1h-1zM74 49h1v1h-1zM79 49h1v1h-1zM0 50h1v1h-1zM4 50h1v1h-1zM7 50h1v1h-1zM13 50h1v1h-1zM17 50h1v1h-1zM22 50h1v1h-1zM23 50h1v1h-1zM24 50h1v1h-1zM27 50h1v1h-1zM30 50h1v1h-1zM41 50h1v1h-1zM44 50h1v1h-1zM46 50h1v1h-1zM49 50h1v1h-1zM55 50h1v1h-1zM58 50h1v1h-1zM61 50h1v1h-1zM64 50h1v1h-1zM65 50h1v1h-1zM66 50h1v1h-1zM68 50h1v1h-1zM71 50h1v1h-1zM73 50h1v1h-1zM74 50h1v1h-1zM78 50h1v1h-1zM79 50h1v1h-1zM0 51h1v1h-1zM4 51h1v1h-1zM13 51h1v1h-1zM22 51h1v1h-1zM27 51h1v1h-1zM28 51h1v1h-1zM32 51h1v1h-1zM40 51h1v1h-1zM46 51h1v1h-1zM61 51h1v1h-1zM67 51h1v1h-1zM76 51h1v1h-1zM1 52h1v1h-1zM5 52h1v1h-1zM10 52h1v1h-1zM25 52h1v1h-1zM28 52h1v1h-1zM37 52h1v1h-1zM38 52h1v1h-1zM41 52h1v1h-1zM51 52h1v1h-1zM60 52h1v1h-1zM61 52h1v1h-1zM66 52h1v1h-1zM75 52h1v1h-1zM78 52h1v1h-1zM5 53h1v1h-1zM8 53h1v1h-1zM12 53h1v1h-1zM24 53h1v1h-1zM33 53h1v1h-1zM34 53h1v1h-1zM39 53h1v1h-1zM40 53h1v1h-1zM43 53h1v1h-1zM55 53h1v1h-1zM62 53h1v1h-1zM72 53h1v1h-1zM0 54h1v1h-1zM6 54h1v1h-1zM11 54h1v1h-1zM27 54h1v1h-1zM28 54h1v1h-1zM30 54h1v1h-1zM34 54h1v1h-1zM35 54h1v1h-1zM36 54h1v1h-1zM40 54h1v1h-1zM44 54h1v1h-1zM45 54h1v1h-1zM51 54h1v1h-1zM56 54h1v1h-1zM57 54h1v1h-1zM61 54h1v1h-1zM66 54h1v1h-1zM71 54h1v1h-1zM72 54h1v1h-1zM76 54h1v1h-1zM78 54h1v1h-1zM4 55h1v1h-1zM16 55h1v1h-1zM18 55h1v1h-1zM19 55h1v1h-1zM23 55h1v1h-1zM24 55h1v1h-1zM29 55h1v1h-1zM35 55h1v1h-1zM36 55h1v1h-1zM37 55h1v1h-1zM41 55h1v1h-1zM44 55h1v1h-1zM47 55h1v1h-1zM63 55h1v1h-1zM66 55h1v1h-1zM74 55h1v1h-1zM76 55h1v1h-1zM3 56h1v1h-1zM6 56h1v1h-1zM10 56h1v1h-1zM12 56h1v1h-1zM14 56h1v1h-1zM22 56h1v1h-1zM25 56h1v1h-1zM29 56h1v1h-1zM30 56h1v1h-1zM38 56h1v1h-1zM41 56h1v1h-1zM46 56h1v1h-1zM47 56h1v1h-1zM50 56h1v1h-1zM56 56h1v1h-1zM57 56h1v1h-1zM58 56h1v1h-1zM59 56h1v1h-1zM74 56h1v1h-1zM78 56h1v1h-1zM1 57h1v1h-1zM2 57h1v1h-1zM6 57h1v1h-1zM11 57h1v1h-1zM16 57h1v1h-1zM20 57h1v1h-1zM25 57h1v1h-1zM27 57h1v1h-1zM30 57h1v1h-1zM35 57h1v1h-1zM38 57h1v1h-1zM39 57h1v1h-1zM42 57h1v1h-1zM48 57h1v1h-1zM50 57h1v1h-1zM51 57h1v1h-1zM54 57h1v1h-1zM58 57h1v1h-1zM63 57h1v1h-1zM69 57h1v1h-1zM71 57h1v1h-1zM77 57h1v1h-1zM3 58h1v1h-1zM10 58h1v1h-1zM12 58h1v1h-1zM13 58h1v1h-1zM19 58h1v1h-1zM20 58h1v1h-1zM23 58h1v1h-1zM28 58h1v1h-1zM29 58h1v1h-1zM33 58h1v1h-1zM36 58h1v1h-1zM41 58h1v1h-1zM44 58h1v1h-1zM46 58h1v1h-1zM55 58h1v1h-1zM58 58h1v1h-1zM59 58h1v1h-1zM60 58h1v1h-1zM63 58h1v1h-1zM64 58h1v1h-1zM67 58h1v1h-1zM69 58h1v1h-1zM71 58h1v1h-1zM75 58h1v1h-1zM78 58h1v1h-1zM79 58h1v1h-1zM0 59h1v1h-1zM11 59h1v1h-1zM12 59h1v1h-1zM16 59h1v1h-1zM29 59h1v1h-1zM32 59h1v1h-1zM40 59h1v1h-1zM47 59h1v1h-1zM48 59h1v1h-1zM53 59h1v1h-1zM54 59h1v1h-1zM61 59h1v1h-1zM70 59h1v1h-1zM5 60h1v1h-1zM6 60h1v1h-1zM12 60h1v1h-1zM14 60h1v1h-1zM15 60h1v1h-1zM24 60h1v1h-1zM25 60h1v1h-1zM35 60h1v1h-1zM36 60h1v1h-1zM41 60h1v1h-1zM50 60h1v1h-1zM54 60h1v1h-1zM57 60h1v1h-1zM58 60h1v1h-1zM60 60h1v1h-1zM62 60h1v1h-1zM66 60h1v1h-1zM74 60h1v1h-1zM75 60h1v1h-1zM77 60h1v1h-1zM78 60h1v1h-1zM4 61h1v1h-1zM5 61h1v1h-1zM6 61h1v1h-1zM9 61h1v1h-1zM18 61h1v1h-1zM20 61h1v1h-1zM24 61h1v1h-1zM26 61h1v1h-1zM35 61h1v1h-1zM36 61h1v1h-1zM51 61h1v1h-1zM52 61h1v1h-1zM59 61h1v1h-1zM66 61h1v1h-1zM70 61h1v1h-1zM76 61h1v1h-1zM79 61h1v1h-1zM10 62h1v1h-1zM11 62h1v1h-1zM14 62h1v1h-1zM19 62h1v1h-1zM26 62h1v1h-1zM28 62h1v1h-1zM30 62h1v1h-1zM34 62h1v1h-1zM35 62h1v1h-1zM40 62h1v1h-1zM42 62h1v1h-1zM46 62h1v1h-1zM48 62h1v1h-1zM51 62h1v1h-1zM62 62h1v1h-1zM64 62h1v1h-1zM66 62h1v1h-1zM76 62h1v1h-1zM77 62h1v1h-1zM0 63h1v1h-1zM1 63h1v1h-1zM7 63h1v1h-1zM28 63h1v1h-1zM29 63h1v1h-1zM32 63h1v1h-1zM33 63h1v1h-1zM34 63h1v1h-1zM39 63h1v1h-1zM40 63h1v1h-1zM48 63h1v1h-1zM52 63h1v1h-1zM65 63h1v1h-1zM69 63h1v1h-1zM70 63h1v1h-1zM74 63h1v1h-1zM2 64h1v1h-1zM12 64h1v1h-1zM15 64h1v1h-1zM16 64h1v1h-1zM17 64h1v1h-1zM18 64h1v1h-1zM22 64h1v1h-1zM24 64h1v1h-1zM25 64h1v1h-1zM27 64h1v1h-1zM28 64h1v1h-1zM34 64h1v1h-1zM39 64h1v1h-1zM41 64h1v1h-1zM42 64h1v1h-1zM49 64h1v1h-1zM52 64h1v1h-1zM53 64h1v1h-1zM56 64h1v1h-1zM64 64h1v1h-1zM65 64h1v1h-1zM68 64h1v1h-1zM74 64h1v1h-1zM76 64h1v1h-1zM77 64h1v1h-1zM3 65h1v1h-1zM14 65h1v1h-1zM16 65h1v1h-1zM20 65h1v1h-1zM21 65h1v1h-1zM26 65h1v1h-1zM35 65h1v1h-1zM45 65h1v1h-1zM51 65h1v1h-1zM52 65h1v1h-1zM63 65h1v1h-1zM69 65h1v1h-1zM71 65h1v1h-1zM78 65h1v1h-1zM3 66h1v1h-1zM7 66h1v1h-1zM8 66h1v1h-1zM21 66h1v1h-1zM22 66h1v1h-1zM30 66h1v1h-1zM35 66h1v1h-1zM44 66h1v1h-1zM49 66h1v1h-1zM52 66h1v1h-1zM56 66h1v1h-1zM58 66h1v1h-1zM59 66h1v1h-1zM60 66h1v1h-1zM62 66h1v1h-1zM65 66h1v1h-1zM70 66h1v1h-1zM76 66h1v1h-1zM2 67h1v1h-1zM4 67h1v1h-1zM7 67h1v1h-1zM9 67h1v1h-1zM13 67h1v1h-1zM16 67h1v1h-1zM18 67h1v1h-1zM24 67h1v1h-1zM25 67h1v1h-1zM28 67h1v1h-1zM36 67h1v1h-1zM41 67h1v1h-1zM44 67h1v1h-1zM52 67h1v1h-1zM54 67h1v1h-1zM57 67h1v1h-1zM59 67h1v1h-1zM65 67h1v1h-1zM0 68h1v1h-1zM6 68h1v1h-1zM8 68h1v1h-1zM13 68h1v1h-1zM29 68h1v1h-1zM38 68h1v1h-1zM40 68h1v1h-1zM41 68h1v1h-1zM42 68h1v1h-1zM48 68h1v1h-1zM49 68h1v1h-1zM54 68h1v1h-1zM57 68h1v1h-1zM59 68h1v1h-1zM60 68h1v1h-1zM65 68h1v1h-1zM67 68h1v1h-1zM71 68h1v1h-1zM73 68h1v1h-1zM5 69h1v1h-1zM6 69h1v1h-1zM8 69h1v1h-1zM10 69h1v1h-1zM26 69h1v1h-1zM30 69h1v1h-1zM31 69h1v1h-1zM32 69h1v1h-1zM43 69h1v1h-1zM46 69h1v1h-1zM47 69h1v1h-1zM48 69h1v1h-1zM58 69h1v1h-1zM60 69h1v1h-1zM61 69h1v1h-1zM66 69h1v1h-1zM72 69h1v1h-1zM76 69h1v1h-1zM1 70h1v1h-1zM3 70h1v1h-1zM4 70h1v1h-1zM7 70h1v1h-1zM10 70h1v1h-1zM17 70h1v1h-1zM22 70h1v1h-1zM35 70h1v1h-1zM36 70h1v1h-1zM38 70h1v1h-1zM41 70h1v1h-1zM44 70h1v1h-1zM45 70h1v1h-1zM47 70h1v1h-1zM52 70h1v1h-1zM59 70h1v1h-1zM60 70h1v1h-1zM61 70h1v1h-1zM63 70h1v1h-1zM65 70h1v1h-1zM67 70h1v1h-1zM1 71h1v1h-1zM9 71h1v1h-1zM12 71h1v1h-1zM14 71h1v1h-1zM20 71h1v1h-1zM24 71h1v1h-1zM30 71h1v1h-1zM33 71h1v1h-1zM42 71h1v1h-1zM45 71h1v1h-1zM46 71h1v1h-1zM48 71h1v1h-1zM49 71h1v1h-1zM52 71h1v1h-1zM55 71h1v1h-1zM56 71h1v1h-1zM61 71h1v1h-1zM62 71h1v1h-1zM76 71h1v1h-1zM0 72h1v1h-1zM2 72h1v1h-1zM10 72h1v1h-1zM12 72h1v1h-1zM13 72h1v1h-1zM22 72h1v1h-1zM29 72h1v1h-1zM34 72h1v1h-1zM40 72h1v1h-1zM42 72h1v1h-1zM49 72h1v1h-1zM50 72h1v1h-1zM51 72h1v1h-1zM60 72h1v1h-1zM61 72h1v1h-1zM66 72h1v1h-1zM69 72h1v1h-1zM70 72h1v1h-1zM72 72h1v1h-1zM75 72h1v1h-1zM79 72h1v1h-1zM10 73h1v1h-1zM14 73h1v1h-1zM16 73h1v1h-1zM17 73h1v1h-1zM27 73h1v1h-1zM35 73h1v1h-1zM44 73h1v1h-1zM45 73h1v1h-1zM50 73h1v1h-1zM51 73h1v1h-1zM58 73h1v1h-1zM59 73h1v1h-1zM60 73h1v1h-1zM63 73h1v1h-1zM72 73h1v1h-1zM76 73h1v1h-1zM78 73h1v1h-1zM79 73h1v1h-1zM7 74h1v1h-1zM18 74h1v1h-1zM24 74h1v1h-1zM26 74h1v1h-1zM27 74h1v1h-1zM28 74h1v1h-1zM29 74h1v1h-1zM30 74h1v1h-1zM34 74h1v1h-1zM35 74h1v1h-1zM38 74h1v1h-1zM40 74h1v1h-1zM41 74h1v1h-1zM48 74h1v1h-1zM52 74h1v1h-1zM55 74h1v1h-1zM56 74h1v1h-1zM59 74h1v1h-1zM60 74h1v1h-1zM61 74h1v1h-1zM73 74h1v1h-1zM77 74h1v1h-1zM0 75h1v1h-1zM13 75h1v1h-1zM16 75h1v1h-1zM17 75h1v1h-1zM18 75h1v1h-1zM23 75h1v1h-1zM24 75h1v1h-1zM28 75h1v1h-1zM33 75h1v1h-1zM40 75h1v1h-1zM41 75h1v1h-1zM46 75h1v1h-1zM50 75h1v1h-1zM52 75h1v1h-1zM56 75h1v1h-1zM57 75h1v1h-1zM61 75h1v1h-1zM65 75h1v1h-1zM77 75h1v1h-1zM3 76h1v1h-1zM9 76h1v1h-1zM14 76h1v1h-1zM32 76h1v1h-1zM34 76h1v1h-1zM38 76h1v1h-1zM42 76h1v1h-1zM54 76h1v1h-1zM60 76h1v1h-1zM63 76h1v1h-1zM64 76h1v1h-1zM73 76h1v1h-1zM74 76h1v1h-1zM75 76h1v1h-1zM0 77h1v1h-1zM1 77h1v1h-1zM3 77h1v1h-1zM4 77h1v1h-1zM8 77h1v1h-1zM10 77h1v1h-1zM11 77h1v1h-1zM12 77h1v1h-1zM14 77h1v1h-1zM18 77h1v1h-1zM24 77h1v1h-1zM28 77h1v1h-1zM29 77h1v1h-1zM32 77h1v1h-1zM35 77h1v1h-1zM44 77h1v1h-1zM46 77h1v1h-1zM54 77h1v1h-1zM61 77h1v1h-1zM70 77h1v1h-1zM72 77h1v1h-1zM75 77h1v1h-1zM79 77h1v1h-1zM2 78h1v1h-1zM8 78h1v1h-1zM16 78h1v1h-1zM22 78h1v1h-1zM23 78h1v1h-1zM27 78h1v1h-1zM29 78h1v1h-1zM34 78h1v1h-1zM42 78h1v1h-1zM43 78h1v1h-1zM46 78h1v1h-1zM47 78h1v1h-1zM48 78h1v1h-1zM51 78h1v1h-1zM54 78h1v1h-1zM55 78h1v1h-1zM61 78h1v1h-1zM65 78h1v1h-1zM68 78h1v1h-1zM69 78h1v1h-1zM71 78h1v1h-1zM74 78h1v1h-1zM76 78h1v1h-1zM77 78h1v1h-1zM2 79h1v1h-1zM4 79h1v1h-1zM8 79h1v1h-1zM16 79h1v1h-1zM22 79h1v1h-1zM25 79h1v1h-1zM28 79h1v1h-1zM33 79h1v1h-1zM36 79h1v1h-1zM37 79h1v1h-1zM41 79h1v1h-1zM44 79h1v1h-1zM54 79h1v1h-1zM59 79h1v1h-1zM61 79h1v1h-1zM66 79h1v1h-1zM69 79h1v1h-1zM76 79h1v1h-1z"/>
+<path fill="#fff9ed" opacity="0.026" d="M0 0h1v1h-1zM8 0h1v1h-1zM13 0h1v1h-1zM26 0h1v1h-1zM29 0h1v1h-1zM37 0h1v1h-1zM40 0h1v1h-1zM42 0h1v1h-1zM43 0h1v1h-1zM45 0h1v1h-1zM48 0h1v1h-1zM51 0h1v1h-1zM53 0h1v1h-1zM54 0h1v1h-1zM56 0h1v1h-1zM64 0h1v1h-1zM72 0h1v1h-1zM76 0h1v1h-1zM79 0h1v1h-1zM12 1h1v1h-1zM13 1h1v1h-1zM17 1h1v1h-1zM20 1h1v1h-1zM23 1h1v1h-1zM25 1h1v1h-1zM29 1h1v1h-1zM30 1h1v1h-1zM31 1h1v1h-1zM32 1h1v1h-1zM33 1h1v1h-1zM35 1h1v1h-1zM55 1h1v1h-1zM58 1h1v1h-1zM61 1h1v1h-1zM62 1h1v1h-1zM64 1h1v1h-1zM68 1h1v1h-1zM70 1h1v1h-1zM76 1h1v1h-1zM79 1h1v1h-1zM6 2h1v1h-1zM11 2h1v1h-1zM15 2h1v1h-1zM16 2h1v1h-1zM21 2h1v1h-1zM31 2h1v1h-1zM37 2h1v1h-1zM45 2h1v1h-1zM53 2h1v1h-1zM57 2h1v1h-1zM62 2h1v1h-1zM75 2h1v1h-1zM0 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM16 3h1v1h-1zM19 3h1v1h-1zM24 3h1v1h-1zM28 3h1v1h-1zM35 3h1v1h-1zM45 3h1v1h-1zM46 3h1v1h-1zM47 3h1v1h-1zM48 3h1v1h-1zM53 3h1v1h-1zM59 3h1v1h-1zM60 3h1v1h-1zM61 3h1v1h-1zM62 3h1v1h-1zM65 3h1v1h-1zM74 3h1v1h-1zM75 3h1v1h-1zM79 3h1v1h-1zM12 4h1v1h-1zM15 4h1v1h-1zM23 4h1v1h-1zM25 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM38 4h1v1h-1zM65 4h1v1h-1zM66 4h1v1h-1zM70 4h1v1h-1zM71 4h1v1h-1zM72 4h1v1h-1zM73 4h1v1h-1zM76 4h1v1h-1zM77 4h1v1h-1zM3 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM11 5h1v1h-1zM18 5h1v1h-1zM21 5h1v1h-1zM24 5h1v1h-1zM29 5h1v1h-1zM31 5h1v1h-1zM32 5h1v1h-1zM34 5h1v1h-1zM38 5h1v1h-1zM40 5h1v1h-1zM42 5h1v1h-1zM46 5h1v1h-1zM47 5h1v1h-1zM49 5h1v1h-1zM53 5h1v1h-1zM60 5h1v1h-1zM67 5h1v1h-1zM79 5h1v1h-1zM7 6h1v1h-1zM12 6h1v1h-1zM15 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM25 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM36 6h1v1h-1zM41 6h1v1h-1zM57 6h1v1h-1zM64 6h1v1h-1zM67 6h1v1h-1zM74 6h1v1h-1zM78 6h1v1h-1zM1 7h1v1h-1zM6 7h1v1h-1zM15 7h1v1h-1zM19 7h1v1h-1zM26 7h1v1h-1zM29 7h1v1h-1zM30 7h1v1h-1zM35 7h1v1h-1zM36 7h1v1h-1zM41 7h1v1h-1zM46 7h1v1h-1zM47 7h1v1h-1zM52 7h1v1h-1zM53 7h1v1h-1zM54 7h1v1h-1zM61 7h1v1h-1zM63 7h1v1h-1zM65 7h1v1h-1zM70 7h1v1h-1zM76 7h1v1h-1zM7 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM19 8h1v1h-1zM23 8h1v1h-1zM31 8h1v1h-1zM36 8h1v1h-1zM37 8h1v1h-1zM47 8h1v1h-1zM49 8h1v1h-1zM52 8h1v1h-1zM54 8h1v1h-1zM55 8h1v1h-1zM58 8h1v1h-1zM65 8h1v1h-1zM68 8h1v1h-1zM71 8h1v1h-1zM74 8h1v1h-1zM75 8h1v1h-1zM76 8h1v1h-1zM0 9h1v1h-1zM7 9h1v1h-1zM11 9h1v1h-1zM14 9h1v1h-1zM25 9h1v1h-1zM27 9h1v1h-1zM36 9h1v1h-1zM40 9h1v1h-1zM41 9h1v1h-1zM48 9h1v1h-1zM50 9h1v1h-1zM56 9h1v1h-1zM58 9h1v1h-1zM61 9h1v1h-1zM67 9h1v1h-1zM78 9h1v1h-1zM1 10h1v1h-1zM10 10h1v1h-1zM13 10h1v1h-1zM21 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM34 10h1v1h-1zM40 10h1v1h-1zM41 10h1v1h-1zM43 10h1v1h-1zM57 10h1v1h-1zM59 10h1v1h-1zM63 10h1v1h-1zM66 10h1v1h-1zM74 10h1v1h-1zM77 10h1v1h-1zM78 10h1v1h-1zM5 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM15 11h1v1h-1zM19 11h1v1h-1zM22 11h1v1h-1zM29 11h1v1h-1zM31 11h1v1h-1zM33 11h1v1h-1zM36 11h1v1h-1zM37 11h1v1h-1zM42 11h1v1h-1zM50 11h1v1h-1zM51 11h1v1h-1zM53 11h1v1h-1zM54 11h1v1h-1zM68 11h1v1h-1zM69 11h1v1h-1zM71 11h1v1h-1zM74 11h1v1h-1zM76 11h1v1h-1zM77 11h1v1h-1zM78 11h1v1h-1zM79 11h1v1h-1zM20 12h1v1h-1zM28 12h1v1h-1zM45 12h1v1h-1zM48 12h1v1h-1zM49 12h1v1h-1zM55 12h1v1h-1zM60 12h1v1h-1zM64 12h1v1h-1zM68 12h1v1h-1zM2 13h1v1h-1zM13 13h1v1h-1zM29 13h1v1h-1zM37 13h1v1h-1zM41 13h1v1h-1zM49 13h1v1h-1zM51 13h1v1h-1zM52 13h1v1h-1zM57 13h1v1h-1zM59 13h1v1h-1zM61 13h1v1h-1zM64 13h1v1h-1zM70 13h1v1h-1zM71 13h1v1h-1zM72 13h1v1h-1zM75 13h1v1h-1zM77 13h1v1h-1zM3 14h1v1h-1zM6 14h1v1h-1zM9 14h1v1h-1zM19 14h1v1h-1zM28 14h1v1h-1zM29 14h1v1h-1zM33 14h1v1h-1zM34 14h1v1h-1zM40 14h1v1h-1zM49 14h1v1h-1zM55 14h1v1h-1zM56 14h1v1h-1zM58 14h1v1h-1zM64 14h1v1h-1zM70 14h1v1h-1zM74 14h1v1h-1zM2 15h1v1h-1zM7 15h1v1h-1zM10 15h1v1h-1zM13 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM18 15h1v1h-1zM22 15h1v1h-1zM28 15h1v1h-1zM33 15h1v1h-1zM34 15h1v1h-1zM36 15h1v1h-1zM41 15h1v1h-1zM44 15h1v1h-1zM50 15h1v1h-1zM51 15h1v1h-1zM52 15h1v1h-1zM69 15h1v1h-1zM74 15h1v1h-1zM75 15h1v1h-1zM76 15h1v1h-1zM2 16h1v1h-1zM4 16h1v1h-1zM10 16h1v1h-1zM19 16h1v1h-1zM23 16h1v1h-1zM27 16h1v1h-1zM32 16h1v1h-1zM33 16h1v1h-1zM49 16h1v1h-1zM50 16h1v1h-1zM57 16h1v1h-1zM64 16h1v1h-1zM67 16h1v1h-1zM70 16h1v1h-1zM72 16h1v1h-1zM77 16h1v1h-1zM78 16h1v1h-1zM6 17h1v1h-1zM17 17h1v1h-1zM21 17h1v1h-1zM28 17h1v1h-1zM33 17h1v1h-1zM37 17h1v1h-1zM39 17h1v1h-1zM43 17h1v1h-1zM45 17h1v1h-1zM46 17h1v1h-1zM55 17h1v1h-1zM60 17h1v1h-1zM64 17h1v1h-1zM65 17h1v1h-1zM67 17h1v1h-1zM75 17h1v1h-1zM77 17h1v1h-1zM78 17h1v1h-1zM3 18h1v1h-1zM5 18h1v1h-1zM13 18h1v1h-1zM16 18h1v1h-1zM29 18h1v1h-1zM33 18h1v1h-1zM37 18h1v1h-1zM47 18h1v1h-1zM55 18h1v1h-1zM59 18h1v1h-1zM70 18h1v1h-1zM3 19h1v1h-1zM4 19h1v1h-1zM14 19h1v1h-1zM19 19h1v1h-1zM22 19h1v1h-1zM24 19h1v1h-1zM28 19h1v1h-1zM31 19h1v1h-1zM34 19h1v1h-1zM35 19h1v1h-1zM37 19h1v1h-1zM41 19h1v1h-1zM43 19h1v1h-1zM45 19h1v1h-1zM47 19h1v1h-1zM48 19h1v1h-1zM60 19h1v1h-1zM74 19h1v1h-1zM77 19h1v1h-1zM0 20h1v1h-1zM1 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM29 20h1v1h-1zM36 20h1v1h-1zM40 20h1v1h-1zM47 20h1v1h-1zM49 20h1v1h-1zM50 20h1v1h-1zM52 20h1v1h-1zM67 20h1v1h-1zM74 20h1v1h-1zM3 21h1v1h-1zM7 21h1v1h-1zM8 21h1v1h-1zM19 21h1v1h-1zM22 21h1v1h-1zM24 21h1v1h-1zM26 21h1v1h-1zM43 21h1v1h-1zM52 21h1v1h-1zM54 21h1v1h-1zM65 21h1v1h-1zM68 21h1v1h-1zM69 21h1v1h-1zM72 21h1v1h-1zM74 21h1v1h-1zM77 21h1v1h-1zM78 21h1v1h-1zM79 21h1v1h-1zM6 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM15 22h1v1h-1zM30 22h1v1h-1zM31 22h1v1h-1zM35 22h1v1h-1zM40 22h1v1h-1zM42 22h1v1h-1zM62 22h1v1h-1zM68 22h1v1h-1zM69 22h1v1h-1zM3 23h1v1h-1zM6 23h1v1h-1zM7 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM15 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM28 23h1v1h-1zM37 23h1v1h-1zM40 23h1v1h-1zM59 23h1v1h-1zM61 23h1v1h-1zM62 23h1v1h-1zM64 23h1v1h-1zM68 23h1v1h-1zM73 23h1v1h-1zM74 23h1v1h-1zM79 23h1v1h-1zM5 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM24 24h1v1h-1zM28 24h1v1h-1zM40 24h1v1h-1zM43 24h1v1h-1zM47 24h1v1h-1zM49 24h1v1h-1zM68 24h1v1h-1zM74 24h1v1h-1zM78 24h1v1h-1zM0 25h1v1h-1zM1 25h1v1h-1zM4 25h1v1h-1zM5 25h1v1h-1zM17 25h1v1h-1zM20 25h1v1h-1zM21 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM27 25h1v1h-1zM28 25h1v1h-1zM31 25h1v1h-1zM36 25h1v1h-1zM37 25h1v1h-1zM39 25h1v1h-1zM43 25h1v1h-1zM44 25h1v1h-1zM50 25h1v1h-1zM52 25h1v1h-1zM53 25h1v1h-1zM61 25h1v1h-1zM63 25h1v1h-1zM65 25h1v1h-1zM68 25h1v1h-1zM70 25h1v1h-1zM72 25h1v1h-1zM76 25h1v1h-1zM1 26h1v1h-1zM14 26h1v1h-1zM16 26h1v1h-1zM26 26h1v1h-1zM27 26h1v1h-1zM32 26h1v1h-1zM39 26h1v1h-1zM50 26h1v1h-1zM51 26h1v1h-1zM58 26h1v1h-1zM61 26h1v1h-1zM62 26h1v1h-1zM72 26h1v1h-1zM76 26h1v1h-1zM79 26h1v1h-1zM7 27h1v1h-1zM8 27h1v1h-1zM15 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM21 27h1v1h-1zM25 27h1v1h-1zM29 27h1v1h-1zM34 27h1v1h-1zM40 27h1v1h-1zM43 27h1v1h-1zM51 27h1v1h-1zM52 27h1v1h-1zM56 27h1v1h-1zM58 27h1v1h-1zM59 27h1v1h-1zM61 27h1v1h-1zM62 27h1v1h-1zM65 27h1v1h-1zM67 27h1v1h-1zM73 27h1v1h-1zM74 27h1v1h-1zM75 27h1v1h-1zM78 27h1v1h-1zM0 28h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM12 28h1v1h-1zM17 28h1v1h-1zM19 28h1v1h-1zM20 28h1v1h-1zM23 28h1v1h-1zM27 28h1v1h-1zM31 28h1v1h-1zM41 28h1v1h-1zM42 28h1v1h-1zM46 28h1v1h-1zM47 28h1v1h-1zM48 28h1v1h-1zM54 28h1v1h-1zM63 28h1v1h-1zM64 28h1v1h-1zM72 28h1v1h-1zM0 29h1v1h-1zM7 29h1v1h-1zM11 29h1v1h-1zM13 29h1v1h-1zM20 29h1v1h-1zM40 29h1v1h-1zM42 29h1v1h-1zM44 29h1v1h-1zM50 29h1v1h-1zM54 29h1v1h-1zM55 29h1v1h-1zM59 29h1v1h-1zM60 29h1v1h-1zM65 29h1v1h-1zM67 29h1v1h-1zM72 29h1v1h-1zM1 30h1v1h-1zM4 30h1v1h-1zM7 30h1v1h-1zM18 30h1v1h-1zM24 30h1v1h-1zM42 30h1v1h-1zM51 30h1v1h-1zM65 30h1v1h-1zM70 30h1v1h-1zM77 30h1v1h-1zM4 31h1v1h-1zM5 31h1v1h-1zM6 31h1v1h-1zM10 31h1v1h-1zM16 31h1v1h-1zM19 31h1v1h-1zM22 31h1v1h-1zM25 31h1v1h-1zM28 31h1v1h-1zM29 31h1v1h-1zM35 31h1v1h-1zM36 31h1v1h-1zM40 31h1v1h-1zM47 31h1v1h-1zM55 31h1v1h-1zM56 31h1v1h-1zM63 31h1v1h-1zM67 31h1v1h-1zM69 31h1v1h-1zM70 31h1v1h-1zM71 31h1v1h-1zM79 31h1v1h-1zM12 32h1v1h-1zM16 32h1v1h-1zM26 32h1v1h-1zM31 32h1v1h-1zM35 32h1v1h-1zM37 32h1v1h-1zM40 32h1v1h-1zM45 32h1v1h-1zM51 32h1v1h-1zM68 32h1v1h-1zM69 32h1v1h-1zM72 32h1v1h-1zM76 32h1v1h-1zM5 33h1v1h-1zM32 33h1v1h-1zM37 33h1v1h-1zM46 33h1v1h-1zM62 33h1v1h-1zM67 33h1v1h-1zM72 33h1v1h-1zM3 34h1v1h-1zM8 34h1v1h-1zM19 34h1v1h-1zM24 34h1v1h-1zM29 34h1v1h-1zM32 34h1v1h-1zM34 34h1v1h-1zM36 34h1v1h-1zM39 34h1v1h-1zM43 34h1v1h-1zM47 34h1v1h-1zM48 34h1v1h-1zM56 34h1v1h-1zM62 34h1v1h-1zM65 34h1v1h-1zM66 34h1v1h-1zM71 34h1v1h-1zM75 34h1v1h-1zM78 34h1v1h-1zM19 35h1v1h-1zM21 35h1v1h-1zM32 35h1v1h-1zM33 35h1v1h-1zM38 35h1v1h-1zM42 35h1v1h-1zM44 35h1v1h-1zM46 35h1v1h-1zM55 35h1v1h-1zM58 35h1v1h-1zM62 35h1v1h-1zM70 35h1v1h-1zM77 35h1v1h-1zM1 36h1v1h-1zM13 36h1v1h-1zM21 36h1v1h-1zM25 36h1v1h-1zM38 36h1v1h-1zM47 36h1v1h-1zM52 36h1v1h-1zM70 36h1v1h-1zM79 36h1v1h-1zM1 37h1v1h-1zM4 37h1v1h-1zM5 37h1v1h-1zM8 37h1v1h-1zM10 37h1v1h-1zM14 37h1v1h-1zM17 37h1v1h-1zM21 37h1v1h-1zM22 37h1v1h-1zM23 37h1v1h-1zM24 37h1v1h-1zM38 37h1v1h-1zM41 37h1v1h-1zM42 37h1v1h-1zM45 37h1v1h-1zM46 37h1v1h-1zM48 37h1v1h-1zM49 37h1v1h-1zM61 37h1v1h-1zM73 37h1v1h-1zM75 37h1v1h-1zM3 38h1v1h-1zM6 38h1v1h-1zM11 38h1v1h-1zM12 38h1v1h-1zM15 38h1v1h-1zM20 38h1v1h-1zM25 38h1v1h-1zM33 38h1v1h-1zM42 38h1v1h-1zM43 38h1v1h-1zM59 38h1v1h-1zM74 38h1v1h-1zM76 38h1v1h-1zM77 38h1v1h-1zM3 39h1v1h-1zM9 39h1v1h-1zM10 39h1v1h-1zM15 39h1v1h-1zM17 39h1v1h-1zM18 39h1v1h-1zM25 39h1v1h-1zM36 39h1v1h-1zM38 39h1v1h-1zM41 39h1v1h-1zM43 39h1v1h-1zM47 39h1v1h-1zM48 39h1v1h-1zM49 39h1v1h-1zM53 39h1v1h-1zM55 39h1v1h-1zM56 39h1v1h-1zM59 39h1v1h-1zM66 39h1v1h-1zM67 39h1v1h-1zM72 39h1v1h-1zM75 39h1v1h-1zM79 39h1v1h-1zM10 40h1v1h-1zM16 40h1v1h-1zM17 40h1v1h-1zM19 40h1v1h-1zM31 40h1v1h-1zM42 40h1v1h-1zM54 40h1v1h-1zM55 40h1v1h-1zM66 40h1v1h-1zM67 40h1v1h-1zM72 40h1v1h-1zM2 41h1v1h-1zM7 41h1v1h-1zM9 41h1v1h-1zM13 41h1v1h-1zM20 41h1v1h-1zM22 41h1v1h-1zM24 41h1v1h-1zM28 41h1v1h-1zM32 41h1v1h-1zM39 41h1v1h-1zM41 41h1v1h-1zM42 41h1v1h-1zM45 41h1v1h-1zM48 41h1v1h-1zM51 41h1v1h-1zM57 41h1v1h-1zM60 41h1v1h-1zM61 41h1v1h-1zM64 41h1v1h-1zM65 41h1v1h-1zM69 41h1v1h-1zM70 41h1v1h-1zM73 41h1v1h-1zM75 41h1v1h-1zM77 41h1v1h-1zM78 41h1v1h-1zM1 42h1v1h-1zM3 42h1v1h-1zM11 42h1v1h-1zM14 42h1v1h-1zM16 42h1v1h-1zM24 42h1v1h-1zM29 42h1v1h-1zM38 42h1v1h-1zM47 42h1v1h-1zM50 42h1v1h-1zM52 42h1v1h-1zM58 42h1v1h-1zM59 42h1v1h-1zM71 42h1v1h-1zM75 42h1v1h-1zM79 42h1v1h-1zM2 43h1v1h-1zM6 43h1v1h-1zM8 43h1v1h-1zM19 43h1v1h-1zM25 43h1v1h-1zM30 43h1v1h-1zM31 43h1v1h-1zM32 43h1v1h-1zM33 43h1v1h-1zM35 43h1v1h-1zM38 43h1v1h-1zM42 43h1v1h-1zM43 43h1v1h-1zM46 43h1v1h-1zM47 43h1v1h-1zM48 43h1v1h-1zM49 43h1v1h-1zM55 43h1v1h-1zM58 43h1v1h-1zM60 43h1v1h-1zM74 43h1v1h-1zM77 43h1v1h-1zM2 44h1v1h-1zM11 44h1v1h-1zM12 44h1v1h-1zM17 44h1v1h-1zM25 44h1v1h-1zM27 44h1v1h-1zM28 44h1v1h-1zM29 44h1v1h-1zM33 44h1v1h-1zM36 44h1v1h-1zM45 44h1v1h-1zM60 44h1v1h-1zM61 44h1v1h-1zM63 44h1v1h-1zM71 44h1v1h-1zM72 44h1v1h-1zM1 45h1v1h-1zM3 45h1v1h-1zM5 45h1v1h-1zM8 45h1v1h-1zM16 45h1v1h-1zM19 45h1v1h-1zM28 45h1v1h-1zM34 45h1v1h-1zM36 45h1v1h-1zM41 45h1v1h-1zM46 45h1v1h-1zM47 45h1v1h-1zM55 45h1v1h-1zM56 45h1v1h-1zM64 45h1v1h-1zM68 45h1v1h-1zM69 45h1v1h-1zM72 45h1v1h-1zM73 45h1v1h-1zM77 45h1v1h-1zM78 45h1v1h-1zM7 46h1v1h-1zM12 46h1v1h-1zM16 46h1v1h-1zM18 46h1v1h-1zM35 46h1v1h-1zM40 46h1v1h-1zM43 46h1v1h-1zM44 46h1v1h-1zM45 46h1v1h-1zM51 46h1v1h-1zM55 46h1v1h-1zM67 46h1v1h-1zM2 47h1v1h-1zM4 47h1v1h-1zM10 47h1v1h-1zM12 47h1v1h-1zM13 47h1v1h-1zM17 47h1v1h-1zM18 47h1v1h-1zM21 47h1v1h-1zM23 47h1v1h-1zM30 47h1v1h-1zM36 47h1v1h-1zM40 47h1v1h-1zM44 47h1v1h-1zM47 47h1v1h-1zM50 47h1v1h-1zM51 47h1v1h-1zM57 47h1v1h-1zM64 47h1v1h-1zM68 47h1v1h-1zM76 47h1v1h-1zM79 47h1v1h-1zM0 48h1v1h-1zM11 48h1v1h-1zM13 48h1v1h-1zM19 48h1v1h-1zM24 48h1v1h-1zM25 48h1v1h-1zM30 48h1v1h-1zM31 48h1v1h-1zM32 48h1v1h-1zM33 48h1v1h-1zM63 48h1v1h-1zM67 48h1v1h-1zM0 49h1v1h-1zM2 49h1v1h-1zM17 49h1v1h-1zM20 49h1v1h-1zM23 49h1v1h-1zM25 49h1v1h-1zM28 49h1v1h-1zM33 49h1v1h-1zM37 49h1v1h-1zM45 49h1v1h-1zM48 49h1v1h-1zM53 49h1v1h-1zM55 49h1v1h-1zM58 49h1v1h-1zM59 49h1v1h-1zM64 49h1v1h-1zM67 49h1v1h-1zM69 49h1v1h-1zM71 49h1v1h-1zM72 49h1v1h-1zM75 49h1v1h-1zM76 49h1v1h-1zM77 49h1v1h-1zM78 49h1v1h-1zM1 50h1v1h-1zM5 50h1v1h-1zM20 50h1v1h-1zM35 50h1v1h-1zM43 50h1v1h-1zM54 50h1v1h-1zM62 50h1v1h-1zM63 50h1v1h-1zM69 50h1v1h-1zM70 50h1v1h-1zM2 51h1v1h-1zM5 51h1v1h-1zM8 51h1v1h-1zM9 51h1v1h-1zM11 51h1v1h-1zM17 51h1v1h-1zM21 51h1v1h-1zM23 51h1v1h-1zM34 51h1v1h-1zM35 51h1v1h-1zM37 51h1v1h-1zM44 51h1v1h-1zM49 51h1v1h-1zM50 51h1v1h-1zM64 51h1v1h-1zM69 51h1v1h-1zM73 51h1v1h-1zM74 51h1v1h-1zM78 51h1v1h-1zM79 51h1v1h-1zM12 52h1v1h-1zM17 52h1v1h-1zM18 52h1v1h-1zM19 52h1v1h-1zM27 52h1v1h-1zM30 52h1v1h-1zM31 52h1v1h-1zM32 52h1v1h-1zM33 52h1v1h-1zM36 52h1v1h-1zM43 52h1v1h-1zM44 52h1v1h-1zM45 52h1v1h-1zM54 52h1v1h-1zM58 52h1v1h-1zM59 52h1v1h-1zM64 52h1v1h-1zM65 52h1v1h-1zM0 53h1v1h-1zM3 53h1v1h-1zM10 53h1v1h-1zM13 53h1v1h-1zM16 53h1v1h-1zM23 53h1v1h-1zM35 53h1v1h-1zM36 53h1v1h-1zM37 53h1v1h-1zM38 53h1v1h-1zM47 53h1v1h-1zM48 53h1v1h-1zM49 53h1v1h-1zM54 53h1v1h-1zM64 53h1v1h-1zM65 53h1v1h-1zM70 53h1v1h-1zM75 53h1v1h-1zM76 53h1v1h-1zM77 53h1v1h-1zM3 54h1v1h-1zM9 54h1v1h-1zM10 54h1v1h-1zM13 54h1v1h-1zM20 54h1v1h-1zM22 54h1v1h-1zM25 54h1v1h-1zM38 54h1v1h-1zM42 54h1v1h-1zM65 54h1v1h-1zM70 54h1v1h-1zM79 54h1v1h-1zM10 55h1v1h-1zM11 55h1v1h-1zM17 55h1v1h-1zM25 55h1v1h-1zM26 55h1v1h-1zM27 55h1v1h-1zM34 55h1v1h-1zM42 55h1v1h-1zM43 55h1v1h-1zM45 55h1v1h-1zM49 55h1v1h-1zM50 55h1v1h-1zM52 55h1v1h-1zM54 55h1v1h-1zM58 55h1v1h-1zM59 55h1v1h-1zM61 55h1v1h-1zM62 55h1v1h-1zM68 55h1v1h-1zM69 55h1v1h-1zM78 55h1v1h-1zM79 55h1v1h-1zM4 56h1v1h-1zM13 56h1v1h-1zM21 56h1v1h-1zM27 56h1v1h-1zM34 56h1v1h-1zM35 56h1v1h-1zM39 56h1v1h-1zM49 56h1v1h-1zM60 56h1v1h-1zM63 56h1v1h-1zM65 56h1v1h-1zM0 57h1v1h-1zM4 57h1v1h-1zM5 57h1v1h-1zM9 57h1v1h-1zM12 57h1v1h-1zM23 57h1v1h-1zM24 57h1v1h-1zM33 57h1v1h-1zM37 57h1v1h-1zM43 57h1v1h-1zM56 57h1v1h-1zM59 57h1v1h-1zM61 57h1v1h-1zM64 57h1v1h-1zM75 57h1v1h-1zM78 57h1v1h-1zM4 58h1v1h-1zM11 58h1v1h-1zM21 58h1v1h-1zM31 58h1v1h-1zM51 58h1v1h-1zM52 58h1v1h-1zM1 59h1v1h-1zM4 59h1v1h-1zM14 59h1v1h-1zM22 59h1v1h-1zM25 59h1v1h-1zM31 59h1v1h-1zM33 59h1v1h-1zM34 59h1v1h-1zM35 59h1v1h-1zM36 59h1v1h-1zM44 59h1v1h-1zM45 59h1v1h-1zM57 59h1v1h-1zM58 59h1v1h-1zM65 59h1v1h-1zM69 59h1v1h-1zM71 59h1v1h-1zM72 59h1v1h-1zM74 59h1v1h-1zM79 59h1v1h-1zM3 60h1v1h-1zM13 60h1v1h-1zM22 60h1v1h-1zM23 60h1v1h-1zM27 60h1v1h-1zM32 60h1v1h-1zM37 60h1v1h-1zM39 60h1v1h-1zM52 60h1v1h-1zM59 60h1v1h-1zM64 60h1v1h-1zM67 60h1v1h-1zM68 60h1v1h-1zM73 60h1v1h-1zM79 60h1v1h-1zM14 61h1v1h-1zM27 61h1v1h-1zM38 61h1v1h-1zM39 61h1v1h-1zM40 61h1v1h-1zM43 61h1v1h-1zM47 61h1v1h-1zM49 61h1v1h-1zM56 61h1v1h-1zM61 61h1v1h-1zM64 61h1v1h-1zM67 61h1v1h-1zM69 61h1v1h-1zM72 61h1v1h-1zM77 61h1v1h-1zM78 61h1v1h-1zM3 62h1v1h-1zM5 62h1v1h-1zM8 62h1v1h-1zM12 62h1v1h-1zM21 62h1v1h-1zM27 62h1v1h-1zM33 62h1v1h-1zM38 62h1v1h-1zM49 62h1v1h-1zM55 62h1v1h-1zM65 62h1v1h-1zM68 62h1v1h-1zM72 62h1v1h-1zM78 62h1v1h-1zM79 62h1v1h-1zM2 63h1v1h-1zM3 63h1v1h-1zM11 63h1v1h-1zM16 63h1v1h-1zM19 63h1v1h-1zM21 63h1v1h-1zM30 63h1v1h-1zM37 63h1v1h-1zM41 63h1v1h-1zM46 63h1v1h-1zM51 63h1v1h-1zM57 63h1v1h-1zM59 63h1v1h-1zM60 63h1v1h-1zM61 63h1v1h-1zM66 63h1v1h-1zM67 63h1v1h-1zM72 63h1v1h-1zM1 64h1v1h-1zM4 64h1v1h-1zM9 64h1v1h-1zM13 64h1v1h-1zM20 64h1v1h-1zM29 64h1v1h-1zM32 64h1v1h-1zM33 64h1v1h-1zM36 64h1v1h-1zM44 64h1v1h-1zM45 64h1v1h-1zM46 64h1v1h-1zM58 64h1v1h-1zM63 64h1v1h-1zM66 64h1v1h-1zM67 64h1v1h-1zM4 65h1v1h-1zM10 65h1v1h-1zM15 65h1v1h-1zM18 65h1v1h-1zM23 65h1v1h-1zM29 65h1v1h-1zM37 65h1v1h-1zM40 65h1v1h-1zM46 65h1v1h-1zM47 65h1v1h-1zM53 65h1v1h-1zM56 65h1v1h-1zM57 65h1v1h-1zM62 65h1v1h-1zM65 65h1v1h-1zM67 65h1v1h-1zM68 65h1v1h-1zM0 66h1v1h-1zM5 66h1v1h-1zM6 66h1v1h-1zM25 66h1v1h-1zM27 66h1v1h-1zM37 66h1v1h-1zM38 66h1v1h-1zM40 66h1v1h-1zM41 66h1v1h-1zM45 66h1v1h-1zM53 66h1v1h-1zM61 66h1v1h-1zM66 66h1v1h-1zM68 66h1v1h-1zM69 66h1v1h-1zM78 66h1v1h-1zM5 67h1v1h-1zM6 67h1v1h-1zM14 67h1v1h-1zM30 67h1v1h-1zM34 67h1v1h-1zM35 67h1v1h-1zM39 67h1v1h-1zM40 67h1v1h-1zM45 67h1v1h-1zM46 67h1v1h-1zM47 67h1v1h-1zM49 67h1v1h-1zM50 67h1v1h-1zM51 67h1v1h-1zM56 67h1v1h-1zM62 67h1v1h-1zM66 67h1v1h-1zM67 67h1v1h-1zM74 67h1v1h-1zM76 67h1v1h-1zM77 67h1v1h-1zM78 67h1v1h-1zM2 68h1v1h-1zM3 68h1v1h-1zM11 68h1v1h-1zM15 68h1v1h-1zM22 68h1v1h-1zM23 68h1v1h-1zM31 68h1v1h-1zM34 68h1v1h-1zM43 68h1v1h-1zM50 68h1v1h-1zM55 68h1v1h-1zM56 68h1v1h-1zM62 68h1v1h-1zM2 69h1v1h-1zM4 69h1v1h-1zM7 69h1v1h-1zM12 69h1v1h-1zM14 69h1v1h-1zM15 69h1v1h-1zM17 69h1v1h-1zM19 69h1v1h-1zM24 69h1v1h-1zM28 69h1v1h-1zM36 69h1v1h-1zM37 69h1v1h-1zM39 69h1v1h-1zM42 69h1v1h-1zM44 69h1v1h-1zM45 69h1v1h-1zM49 69h1v1h-1zM55 69h1v1h-1zM59 69h1v1h-1zM62 69h1v1h-1zM63 69h1v1h-1zM68 69h1v1h-1zM77 69h1v1h-1zM78 69h1v1h-1zM11 70h1v1h-1zM13 70h1v1h-1zM14 70h1v1h-1zM18 70h1v1h-1zM23 70h1v1h-1zM25 70h1v1h-1zM26 70h1v1h-1zM43 70h1v1h-1zM49 70h1v1h-1zM53 70h1v1h-1zM54 70h1v1h-1zM66 70h1v1h-1zM78 70h1v1h-1zM10 71h1v1h-1zM15 71h1v1h-1zM16 71h1v1h-1zM17 71h1v1h-1zM18 71h1v1h-1zM19 71h1v1h-1zM23 71h1v1h-1zM27 71h1v1h-1zM31 71h1v1h-1zM32 71h1v1h-1zM35 71h1v1h-1zM39 71h1v1h-1zM47 71h1v1h-1zM50 71h1v1h-1zM51 71h1v1h-1zM57 71h1v1h-1zM64 71h1v1h-1zM65 71h1v1h-1zM67 71h1v1h-1zM69 71h1v1h-1zM71 71h1v1h-1zM78 71h1v1h-1zM79 71h1v1h-1zM4 72h1v1h-1zM5 72h1v1h-1zM19 72h1v1h-1zM25 72h1v1h-1zM27 72h1v1h-1zM30 72h1v1h-1zM45 72h1v1h-1zM48 72h1v1h-1zM52 72h1v1h-1zM53 72h1v1h-1zM59 72h1v1h-1zM64 72h1v1h-1zM78 72h1v1h-1zM0 73h1v1h-1zM3 73h1v1h-1zM11 73h1v1h-1zM12 73h1v1h-1zM19 73h1v1h-1zM20 73h1v1h-1zM24 73h1v1h-1zM29 73h1v1h-1zM32 73h1v1h-1zM40 73h1v1h-1zM46 73h1v1h-1zM49 73h1v1h-1zM52 73h1v1h-1zM62 73h1v1h-1zM11 74h1v1h-1zM13 74h1v1h-1zM15 74h1v1h-1zM17 74h1v1h-1zM19 74h1v1h-1zM20 74h1v1h-1zM21 74h1v1h-1zM25 74h1v1h-1zM36 74h1v1h-1zM39 74h1v1h-1zM42 74h1v1h-1zM43 74h1v1h-1zM54 74h1v1h-1zM1 75h1v1h-1zM3 75h1v1h-1zM11 75h1v1h-1zM20 75h1v1h-1zM21 75h1v1h-1zM25 75h1v1h-1zM30 75h1v1h-1zM32 75h1v1h-1zM36 75h1v1h-1zM37 75h1v1h-1zM42 75h1v1h-1zM43 75h1v1h-1zM45 75h1v1h-1zM49 75h1v1h-1zM51 75h1v1h-1zM53 75h1v1h-1zM54 75h1v1h-1zM60 75h1v1h-1zM62 75h1v1h-1zM63 75h1v1h-1zM66 75h1v1h-1zM69 75h1v1h-1zM72 75h1v1h-1zM75 75h1v1h-1zM76 75h1v1h-1zM1 76h1v1h-1zM5 76h1v1h-1zM7 76h1v1h-1zM11 76h1v1h-1zM19 76h1v1h-1zM24 76h1v1h-1zM29 76h1v1h-1zM35 76h1v1h-1zM40 76h1v1h-1zM41 76h1v1h-1zM44 76h1v1h-1zM55 76h1v1h-1zM58 76h1v1h-1zM59 76h1v1h-1zM70 76h1v1h-1zM72 76h1v1h-1zM77 76h1v1h-1zM16 77h1v1h-1zM17 77h1v1h-1zM20 77h1v1h-1zM23 77h1v1h-1zM25 77h1v1h-1zM27 77h1v1h-1zM33 77h1v1h-1zM36 77h1v1h-1zM37 77h1v1h-1zM39 77h1v1h-1zM40 77h1v1h-1zM41 77h1v1h-1zM52 77h1v1h-1zM63 77h1v1h-1zM65 77h1v1h-1zM66 77h1v1h-1zM68 77h1v1h-1zM77 77h1v1h-1zM78 77h1v1h-1zM9 78h1v1h-1zM14 78h1v1h-1zM31 78h1v1h-1zM49 78h1v1h-1zM50 78h1v1h-1zM52 78h1v1h-1zM53 78h1v1h-1zM57 78h1v1h-1zM58 78h1v1h-1zM66 78h1v1h-1zM0 79h1v1h-1zM3 79h1v1h-1zM5 79h1v1h-1zM6 79h1v1h-1zM9 79h1v1h-1zM13 79h1v1h-1zM14 79h1v1h-1zM15 79h1v1h-1zM18 79h1v1h-1zM23 79h1v1h-1zM34 79h1v1h-1zM35 79h1v1h-1zM48 79h1v1h-1zM49 79h1v1h-1zM50 79h1v1h-1zM58 79h1v1h-1zM62 79h1v1h-1zM71 79h1v1h-1zM72 79h1v1h-1zM78 79h1v1h-1zM79 79h1v1h-1z"/>
+<path fill="#fff9ed" opacity="0.052" d="M20 0h1v1h-1zM73 0h1v1h-1zM3 1h1v1h-1zM5 1h1v1h-1zM11 1h1v1h-1zM36 1h1v1h-1zM41 1h1v1h-1zM42 1h1v1h-1zM43 1h1v1h-1zM53 1h1v1h-1zM65 1h1v1h-1zM69 1h1v1h-1zM4 2h1v1h-1zM42 2h1v1h-1zM54 2h1v1h-1zM63 2h1v1h-1zM5 3h1v1h-1zM9 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM22 3h1v1h-1zM27 3h1v1h-1zM37 3h1v1h-1zM38 3h1v1h-1zM51 3h1v1h-1zM64 3h1v1h-1zM67 3h1v1h-1zM70 3h1v1h-1zM71 3h1v1h-1zM76 3h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM13 4h1v1h-1zM17 4h1v1h-1zM48 4h1v1h-1zM49 4h1v1h-1zM69 4h1v1h-1zM7 5h1v1h-1zM13 5h1v1h-1zM17 5h1v1h-1zM33 5h1v1h-1zM41 5h1v1h-1zM43 5h1v1h-1zM48 5h1v1h-1zM59 5h1v1h-1zM61 5h1v1h-1zM62 5h1v1h-1zM1 6h1v1h-1zM6 6h1v1h-1zM22 6h1v1h-1zM37 6h1v1h-1zM44 6h1v1h-1zM60 6h1v1h-1zM63 6h1v1h-1zM18 7h1v1h-1zM22 7h1v1h-1zM25 7h1v1h-1zM32 7h1v1h-1zM37 7h1v1h-1zM42 7h1v1h-1zM51 7h1v1h-1zM55 7h1v1h-1zM58 7h1v1h-1zM59 7h1v1h-1zM64 7h1v1h-1zM72 7h1v1h-1zM75 7h1v1h-1zM11 8h1v1h-1zM13 8h1v1h-1zM27 8h1v1h-1zM59 8h1v1h-1zM3 9h1v1h-1zM6 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM28 9h1v1h-1zM31 9h1v1h-1zM33 9h1v1h-1zM39 9h1v1h-1zM49 9h1v1h-1zM55 9h1v1h-1zM68 9h1v1h-1zM69 9h1v1h-1zM75 9h1v1h-1zM4 10h1v1h-1zM7 10h1v1h-1zM15 10h1v1h-1zM23 10h1v1h-1zM35 10h1v1h-1zM69 10h1v1h-1zM1 11h1v1h-1zM6 11h1v1h-1zM27 11h1v1h-1zM32 11h1v1h-1zM44 11h1v1h-1zM0 12h1v1h-1zM8 12h1v1h-1zM32 12h1v1h-1zM44 12h1v1h-1zM5 13h1v1h-1zM11 13h1v1h-1zM15 13h1v1h-1zM19 13h1v1h-1zM25 13h1v1h-1zM35 13h1v1h-1zM38 13h1v1h-1zM54 13h1v1h-1zM55 13h1v1h-1zM60 13h1v1h-1zM63 13h1v1h-1zM76 13h1v1h-1zM1 14h1v1h-1zM15 14h1v1h-1zM18 14h1v1h-1zM23 14h1v1h-1zM77 14h1v1h-1zM1 15h1v1h-1zM12 15h1v1h-1zM19 15h1v1h-1zM24 15h1v1h-1zM27 15h1v1h-1zM31 15h1v1h-1zM39 15h1v1h-1zM47 15h1v1h-1zM70 15h1v1h-1zM71 15h1v1h-1zM79 15h1v1h-1zM24 16h1v1h-1zM35 16h1v1h-1zM45 16h1v1h-1zM48 16h1v1h-1zM51 16h1v1h-1zM15 17h1v1h-1zM24 17h1v1h-1zM32 17h1v1h-1zM38 17h1v1h-1zM48 17h1v1h-1zM49 17h1v1h-1zM53 17h1v1h-1zM56 17h1v1h-1zM70 17h1v1h-1zM11 18h1v1h-1zM38 18h1v1h-1zM62 18h1v1h-1zM69 18h1v1h-1zM1 19h1v1h-1zM5 19h1v1h-1zM6 19h1v1h-1zM7 19h1v1h-1zM21 19h1v1h-1zM23 19h1v1h-1zM33 19h1v1h-1zM55 19h1v1h-1zM72 19h1v1h-1zM73 19h1v1h-1zM3 20h1v1h-1zM64 20h1v1h-1zM72 20h1v1h-1zM5 21h1v1h-1zM11 21h1v1h-1zM15 21h1v1h-1zM20 21h1v1h-1zM25 21h1v1h-1zM29 21h1v1h-1zM32 21h1v1h-1zM39 21h1v1h-1zM42 21h1v1h-1zM57 21h1v1h-1zM60 21h1v1h-1zM64 21h1v1h-1zM75 21h1v1h-1zM9 22h1v1h-1zM17 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM41 22h1v1h-1zM45 22h1v1h-1zM53 22h1v1h-1zM65 22h1v1h-1zM9 23h1v1h-1zM10 23h1v1h-1zM23 23h1v1h-1zM36 23h1v1h-1zM46 23h1v1h-1zM47 23h1v1h-1zM50 23h1v1h-1zM51 23h1v1h-1zM54 23h1v1h-1zM67 23h1v1h-1zM23 24h1v1h-1zM25 24h1v1h-1zM31 24h1v1h-1zM37 24h1v1h-1zM46 24h1v1h-1zM55 24h1v1h-1zM69 24h1v1h-1zM7 25h1v1h-1zM13 25h1v1h-1zM15 25h1v1h-1zM19 25h1v1h-1zM25 25h1v1h-1zM32 25h1v1h-1zM41 25h1v1h-1zM49 25h1v1h-1zM51 25h1v1h-1zM58 25h1v1h-1zM59 25h1v1h-1zM62 25h1v1h-1zM69 25h1v1h-1zM73 25h1v1h-1zM77 25h1v1h-1zM78 25h1v1h-1zM17 26h1v1h-1zM40 26h1v1h-1zM73 26h1v1h-1zM3 27h1v1h-1zM19 27h1v1h-1zM32 27h1v1h-1zM37 27h1v1h-1zM46 27h1v1h-1zM47 27h1v1h-1zM57 27h1v1h-1zM66 27h1v1h-1zM71 27h1v1h-1zM72 27h1v1h-1zM3 28h1v1h-1zM13 28h1v1h-1zM55 28h1v1h-1zM57 28h1v1h-1zM73 28h1v1h-1zM3 29h1v1h-1zM12 29h1v1h-1zM29 29h1v1h-1zM33 29h1v1h-1zM36 29h1v1h-1zM63 29h1v1h-1zM64 29h1v1h-1zM66 29h1v1h-1zM73 29h1v1h-1zM76 29h1v1h-1zM31 30h1v1h-1zM34 30h1v1h-1zM43 30h1v1h-1zM61 30h1v1h-1zM64 30h1v1h-1zM71 30h1v1h-1zM75 30h1v1h-1zM1 31h1v1h-1zM3 31h1v1h-1zM7 31h1v1h-1zM13 31h1v1h-1zM21 31h1v1h-1zM27 31h1v1h-1zM33 31h1v1h-1zM50 31h1v1h-1zM51 31h1v1h-1zM68 31h1v1h-1zM76 31h1v1h-1zM3 32h1v1h-1zM11 32h1v1h-1zM14 32h1v1h-1zM17 32h1v1h-1zM56 32h1v1h-1zM1 33h1v1h-1zM12 33h1v1h-1zM19 33h1v1h-1zM28 33h1v1h-1zM31 33h1v1h-1zM36 33h1v1h-1zM40 33h1v1h-1zM45 33h1v1h-1zM47 33h1v1h-1zM57 33h1v1h-1zM64 33h1v1h-1zM65 33h1v1h-1zM68 33h1v1h-1zM9 34h1v1h-1zM12 34h1v1h-1zM20 34h1v1h-1zM57 34h1v1h-1zM64 34h1v1h-1zM74 34h1v1h-1zM4 35h1v1h-1zM5 35h1v1h-1zM20 35h1v1h-1zM29 35h1v1h-1zM39 35h1v1h-1zM43 35h1v1h-1zM51 35h1v1h-1zM52 35h1v1h-1zM60 35h1v1h-1zM63 35h1v1h-1zM69 35h1v1h-1zM78 35h1v1h-1zM4 36h1v1h-1zM5 36h1v1h-1zM7 36h1v1h-1zM14 36h1v1h-1zM26 36h1v1h-1zM41 36h1v1h-1zM53 36h1v1h-1zM3 37h1v1h-1zM7 37h1v1h-1zM11 37h1v1h-1zM19 37h1v1h-1zM25 37h1v1h-1zM27 37h1v1h-1zM47 37h1v1h-1zM55 37h1v1h-1zM67 37h1v1h-1zM76 37h1v1h-1zM7 38h1v1h-1zM28 38h1v1h-1zM29 38h1v1h-1zM37 38h1v1h-1zM49 38h1v1h-1zM7 39h1v1h-1zM19 39h1v1h-1zM23 39h1v1h-1zM29 39h1v1h-1zM34 39h1v1h-1zM50 39h1v1h-1zM54 39h1v1h-1zM62 39h1v1h-1zM65 39h1v1h-1zM71 39h1v1h-1zM0 40h1v1h-1zM7 40h1v1h-1zM34 40h1v1h-1zM69 40h1v1h-1zM1 41h1v1h-1zM5 41h1v1h-1zM12 41h1v1h-1zM25 41h1v1h-1zM29 41h1v1h-1zM31 41h1v1h-1zM37 41h1v1h-1zM49 41h1v1h-1zM74 41h1v1h-1zM21 42h1v1h-1zM22 42h1v1h-1zM23 42h1v1h-1zM40 42h1v1h-1zM53 42h1v1h-1zM74 42h1v1h-1zM3 43h1v1h-1zM11 43h1v1h-1zM13 43h1v1h-1zM15 43h1v1h-1zM27 43h1v1h-1zM41 43h1v1h-1zM59 43h1v1h-1zM62 43h1v1h-1zM63 43h1v1h-1zM68 43h1v1h-1zM7 44h1v1h-1zM31 44h1v1h-1zM54 44h1v1h-1zM69 44h1v1h-1zM70 44h1v1h-1zM11 45h1v1h-1zM15 45h1v1h-1zM18 45h1v1h-1zM20 45h1v1h-1zM29 45h1v1h-1zM33 45h1v1h-1zM37 45h1v1h-1zM43 45h1v1h-1zM50 45h1v1h-1zM51 45h1v1h-1zM61 45h1v1h-1zM62 45h1v1h-1zM65 45h1v1h-1zM19 46h1v1h-1zM47 46h1v1h-1zM54 46h1v1h-1zM77 46h1v1h-1zM1 47h1v1h-1zM3 47h1v1h-1zM7 47h1v1h-1zM15 47h1v1h-1zM31 47h1v1h-1zM34 47h1v1h-1zM45 47h1v1h-1zM49 47h1v1h-1zM53 47h1v1h-1zM58 47h1v1h-1zM63 47h1v1h-1zM71 47h1v1h-1zM72 47h1v1h-1zM8 48h1v1h-1zM9 48h1v1h-1zM10 48h1v1h-1zM28 48h1v1h-1zM29 48h1v1h-1zM34 48h1v1h-1zM35 48h1v1h-1zM41 48h1v1h-1zM46 48h1v1h-1zM51 48h1v1h-1zM61 48h1v1h-1zM64 48h1v1h-1zM72 48h1v1h-1zM73 48h1v1h-1zM10 49h1v1h-1zM13 49h1v1h-1zM14 49h1v1h-1zM27 49h1v1h-1zM40 49h1v1h-1zM41 49h1v1h-1zM68 49h1v1h-1zM12 50h1v1h-1zM21 50h1v1h-1zM25 50h1v1h-1zM26 50h1v1h-1zM40 50h1v1h-1zM77 50h1v1h-1zM3 51h1v1h-1zM12 51h1v1h-1zM15 51h1v1h-1zM20 51h1v1h-1zM25 51h1v1h-1zM29 51h1v1h-1zM38 51h1v1h-1zM43 51h1v1h-1zM47 51h1v1h-1zM51 51h1v1h-1zM59 51h1v1h-1zM63 51h1v1h-1zM65 51h1v1h-1zM70 51h1v1h-1zM2 52h1v1h-1zM4 52h1v1h-1zM24 52h1v1h-1zM39 52h1v1h-1zM48 52h1v1h-1zM50 52h1v1h-1zM72 52h1v1h-1zM1 53h1v1h-1zM4 53h1v1h-1zM7 53h1v1h-1zM9 53h1v1h-1zM19 53h1v1h-1zM27 53h1v1h-1zM41 53h1v1h-1zM44 53h1v1h-1zM53 53h1v1h-1zM57 53h1v1h-1zM58 53h1v1h-1zM66 53h1v1h-1zM73 53h1v1h-1zM74 53h1v1h-1zM78 53h1v1h-1zM8 54h1v1h-1zM26 54h1v1h-1zM29 54h1v1h-1zM43 54h1v1h-1zM48 54h1v1h-1zM58 54h1v1h-1zM59 54h1v1h-1zM74 54h1v1h-1zM75 54h1v1h-1zM8 55h1v1h-1zM33 55h1v1h-1zM39 55h1v1h-1zM55 55h1v1h-1zM65 55h1v1h-1zM70 55h1v1h-1zM71 55h1v1h-1zM77 55h1v1h-1zM0 56h1v1h-1zM1 56h1v1h-1zM15 56h1v1h-1zM32 56h1v1h-1zM44 56h1v1h-1zM52 56h1v1h-1zM53 56h1v1h-1zM3 57h1v1h-1zM45 57h1v1h-1zM49 57h1v1h-1zM52 57h1v1h-1zM53 57h1v1h-1zM76 57h1v1h-1zM1 58h1v1h-1zM15 58h1v1h-1zM18 58h1v1h-1zM25 58h1v1h-1zM77 58h1v1h-1zM3 59h1v1h-1zM10 59h1v1h-1zM13 59h1v1h-1zM21 59h1v1h-1zM27 59h1v1h-1zM38 59h1v1h-1zM43 59h1v1h-1zM51 59h1v1h-1zM52 59h1v1h-1zM55 59h1v1h-1zM63 59h1v1h-1zM66 59h1v1h-1zM68 59h1v1h-1zM7 60h1v1h-1zM28 60h1v1h-1zM29 60h1v1h-1zM1 61h1v1h-1zM11 61h1v1h-1zM17 61h1v1h-1zM19 61h1v1h-1zM25 61h1v1h-1zM28 61h1v1h-1zM37 61h1v1h-1zM50 61h1v1h-1zM68 61h1v1h-1zM13 62h1v1h-1zM54 62h1v1h-1zM56 62h1v1h-1zM57 62h1v1h-1zM5 63h1v1h-1zM12 63h1v1h-1zM15 63h1v1h-1zM20 63h1v1h-1zM31 63h1v1h-1zM35 63h1v1h-1zM50 63h1v1h-1zM62 63h1v1h-1zM78 63h1v1h-1zM79 63h1v1h-1zM6 64h1v1h-1zM19 64h1v1h-1zM23 64h1v1h-1zM43 64h1v1h-1zM51 64h1v1h-1zM62 64h1v1h-1zM1 65h1v1h-1zM6 65h1v1h-1zM7 65h1v1h-1zM9 65h1v1h-1zM28 65h1v1h-1zM32 65h1v1h-1zM33 65h1v1h-1zM36 65h1v1h-1zM39 65h1v1h-1zM60 65h1v1h-1zM66 65h1v1h-1zM72 65h1v1h-1zM73 65h1v1h-1zM79 65h1v1h-1zM15 66h1v1h-1zM16 66h1v1h-1zM17 66h1v1h-1zM24 66h1v1h-1zM54 66h1v1h-1zM67 66h1v1h-1zM75 66h1v1h-1zM3 67h1v1h-1zM21 67h1v1h-1zM27 67h1v1h-1zM31 67h1v1h-1zM38 67h1v1h-1zM43 67h1v1h-1zM55 67h1v1h-1zM61 67h1v1h-1zM63 67h1v1h-1zM69 67h1v1h-1zM70 67h1v1h-1zM1 68h1v1h-1zM20 68h1v1h-1zM35 68h1v1h-1zM46 68h1v1h-1zM47 68h1v1h-1zM51 68h1v1h-1zM64 68h1v1h-1zM79 68h1v1h-1zM9 69h1v1h-1zM13 69h1v1h-1zM21 69h1v1h-1zM23 69h1v1h-1zM25 69h1v1h-1zM33 69h1v1h-1zM53 69h1v1h-1zM73 69h1v1h-1zM16 70h1v1h-1zM74 70h1v1h-1zM3 71h1v1h-1zM5 71h1v1h-1zM11 71h1v1h-1zM26 71h1v1h-1zM43 71h1v1h-1zM44 71h1v1h-1zM58 71h1v1h-1zM63 71h1v1h-1zM68 71h1v1h-1zM75 71h1v1h-1zM6 72h1v1h-1zM44 72h1v1h-1zM58 72h1v1h-1zM1 73h1v1h-1zM4 73h1v1h-1zM5 73h1v1h-1zM9 73h1v1h-1zM21 73h1v1h-1zM33 73h1v1h-1zM37 73h1v1h-1zM43 73h1v1h-1zM53 73h1v1h-1zM2 74h1v1h-1zM9 74h1v1h-1zM31 74h1v1h-1zM37 74h1v1h-1zM66 74h1v1h-1zM2 75h1v1h-1zM10 75h1v1h-1zM15 75h1v1h-1zM27 75h1v1h-1zM47 75h1v1h-1zM48 75h1v1h-1zM59 75h1v1h-1zM67 75h1v1h-1zM70 75h1v1h-1zM16 76h1v1h-1zM20 76h1v1h-1zM26 76h1v1h-1zM30 76h1v1h-1zM31 76h1v1h-1zM36 76h1v1h-1zM47 76h1v1h-1zM48 76h1v1h-1zM66 76h1v1h-1zM71 76h1v1h-1zM5 77h1v1h-1zM9 77h1v1h-1zM13 77h1v1h-1zM26 77h1v1h-1zM30 77h1v1h-1zM58 77h1v1h-1zM1 78h1v1h-1zM7 78h1v1h-1zM10 78h1v1h-1zM26 78h1v1h-1zM40 78h1v1h-1zM41 78h1v1h-1zM67 78h1v1h-1zM7 79h1v1h-1zM17 79h1v1h-1zM26 79h1v1h-1zM29 79h1v1h-1zM47 79h1v1h-1z"/>
+<path fill="#fff9ed" opacity="0.078" d="M10 0h1v1h-1zM16 0h1v1h-1zM67 0h1v1h-1zM1 1h1v1h-1zM16 1h1v1h-1zM54 1h1v1h-1zM32 2h1v1h-1zM3 3h1v1h-1zM15 3h1v1h-1zM39 3h1v1h-1zM39 4h1v1h-1zM61 4h1v1h-1zM1 5h1v1h-1zM12 5h1v1h-1zM66 5h1v1h-1zM78 5h1v1h-1zM2 6h1v1h-1zM45 6h1v1h-1zM5 7h1v1h-1zM7 7h1v1h-1zM0 8h1v1h-1zM6 8h1v1h-1zM28 8h1v1h-1zM53 8h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM37 9h1v1h-1zM73 9h1v1h-1zM74 9h1v1h-1zM5 10h1v1h-1zM7 11h1v1h-1zM13 11h1v1h-1zM23 11h1v1h-1zM43 11h1v1h-1zM47 11h1v1h-1zM59 11h1v1h-1zM14 13h1v1h-1zM20 13h1v1h-1zM28 13h1v1h-1zM48 13h1v1h-1zM3 15h1v1h-1zM9 15h1v1h-1zM55 15h1v1h-1zM58 15h1v1h-1zM59 15h1v1h-1zM64 15h1v1h-1zM18 16h1v1h-1zM1 17h1v1h-1zM10 17h1v1h-1zM61 17h1v1h-1zM2 18h1v1h-1zM63 18h1v1h-1zM2 19h1v1h-1zM13 19h1v1h-1zM27 19h1v1h-1zM54 19h1v1h-1zM58 19h1v1h-1zM59 19h1v1h-1zM35 20h1v1h-1zM53 20h1v1h-1zM73 20h1v1h-1zM78 20h1v1h-1zM33 21h1v1h-1zM49 21h1v1h-1zM63 21h1v1h-1zM16 22h1v1h-1zM1 23h1v1h-1zM11 23h1v1h-1zM32 23h1v1h-1zM35 23h1v1h-1zM41 23h1v1h-1zM45 23h1v1h-1zM11 24h1v1h-1zM56 24h1v1h-1zM57 24h1v1h-1zM63 24h1v1h-1zM33 25h1v1h-1zM21 26h1v1h-1zM2 27h1v1h-1zM5 27h1v1h-1zM11 27h1v1h-1zM35 27h1v1h-1zM55 27h1v1h-1zM56 28h1v1h-1zM67 28h1v1h-1zM4 29h1v1h-1zM17 29h1v1h-1zM23 29h1v1h-1zM41 29h1v1h-1zM45 29h1v1h-1zM49 29h1v1h-1zM53 29h1v1h-1zM69 29h1v1h-1zM77 29h1v1h-1zM5 30h1v1h-1zM10 30h1v1h-1zM11 30h1v1h-1zM36 30h1v1h-1zM76 30h1v1h-1zM15 31h1v1h-1zM18 31h1v1h-1zM39 31h1v1h-1zM57 31h1v1h-1zM8 32h1v1h-1zM18 32h1v1h-1zM19 32h1v1h-1zM22 32h1v1h-1zM23 32h1v1h-1zM8 33h1v1h-1zM15 33h1v1h-1zM24 33h1v1h-1zM27 33h1v1h-1zM35 33h1v1h-1zM53 33h1v1h-1zM56 33h1v1h-1zM61 33h1v1h-1zM73 33h1v1h-1zM77 33h1v1h-1zM33 34h1v1h-1zM60 34h1v1h-1zM3 35h1v1h-1zM9 35h1v1h-1zM13 35h1v1h-1zM37 35h1v1h-1zM59 35h1v1h-1zM66 35h1v1h-1zM30 36h1v1h-1zM31 36h1v1h-1zM35 37h1v1h-1zM70 37h1v1h-1zM9 38h1v1h-1zM48 38h1v1h-1zM71 38h1v1h-1zM6 39h1v1h-1zM33 39h1v1h-1zM35 40h1v1h-1zM16 41h1v1h-1zM17 41h1v1h-1zM54 41h1v1h-1zM41 42h1v1h-1zM7 43h1v1h-1zM23 43h1v1h-1zM53 43h1v1h-1zM67 43h1v1h-1zM70 43h1v1h-1zM71 43h1v1h-1zM37 44h1v1h-1zM17 45h1v1h-1zM54 45h1v1h-1zM76 45h1v1h-1zM35 47h1v1h-1zM39 47h1v1h-1zM52 47h1v1h-1zM75 47h1v1h-1zM3 48h1v1h-1zM59 48h1v1h-1zM60 48h1v1h-1zM19 49h1v1h-1zM31 51h1v1h-1zM3 52h1v1h-1zM13 52h1v1h-1zM16 52h1v1h-1zM21 53h1v1h-1zM21 54h1v1h-1zM37 54h1v1h-1zM49 54h1v1h-1zM5 55h1v1h-1zM31 55h1v1h-1zM51 55h1v1h-1zM64 56h1v1h-1zM18 57h1v1h-1zM19 57h1v1h-1zM73 57h1v1h-1zM8 58h1v1h-1zM9 58h1v1h-1zM14 58h1v1h-1zM5 59h1v1h-1zM15 59h1v1h-1zM39 59h1v1h-1zM45 60h1v1h-1zM32 61h1v1h-1zM53 61h1v1h-1zM73 61h1v1h-1zM9 62h1v1h-1zM17 62h1v1h-1zM69 62h1v1h-1zM73 62h1v1h-1zM45 63h1v1h-1zM50 64h1v1h-1zM61 64h1v1h-1zM0 65h1v1h-1zM13 65h1v1h-1zM17 65h1v1h-1zM73 66h1v1h-1zM74 66h1v1h-1zM11 67h1v1h-1zM19 67h1v1h-1zM75 67h1v1h-1zM1 69h1v1h-1zM20 69h1v1h-1zM15 70h1v1h-1zM19 70h1v1h-1zM69 70h1v1h-1zM38 71h1v1h-1zM43 72h1v1h-1zM3 74h1v1h-1zM19 75h1v1h-1zM31 75h1v1h-1zM27 76h1v1h-1zM57 77h1v1h-1zM6 78h1v1h-1zM10 79h1v1h-1z"/>
+<path fill="#fff9ed" opacity="0.104" d="M37 5h1v1h-1zM9 9h1v1h-1zM17 9h1v1h-1zM14 11h1v1h-1zM14 12h1v1h-1zM0 13h1v1h-1zM17 13h1v1h-1zM44 13h1v1h-1zM65 14h1v1h-1zM23 15h1v1h-1zM11 17h1v1h-1zM29 17h1v1h-1zM51 19h1v1h-1zM71 19h1v1h-1zM79 20h1v1h-1zM41 21h1v1h-1zM27 23h1v1h-1zM55 23h1v1h-1zM40 25h1v1h-1zM9 29h1v1h-1zM35 30h1v1h-1zM11 33h1v1h-1zM23 33h1v1h-1zM76 33h1v1h-1zM63 34h1v1h-1zM2 39h1v1h-1zM30 39h1v1h-1zM68 39h1v1h-1zM21 41h1v1h-1zM9 47h1v1h-1zM46 47h1v1h-1zM5 49h1v1h-1zM54 51h1v1h-1zM49 52h1v1h-1zM68 56h1v1h-1zM69 56h1v1h-1zM13 57h1v1h-1zM17 58h1v1h-1zM44 60h1v1h-1zM63 68h1v1h-1zM74 71h1v1h-1zM35 75h1v1h-1z"/>
+<path fill="#fff9ed" opacity="0.13" d="M59 14h1v1h-1zM60 30h1v1h-1zM60 31h1v1h-1zM25 35h1v1h-1zM32 37h1v1h-1zM5 58h1v1h-1zM7 61h1v1h-1z"/>
+</pattern>
+</defs>
+<g id="cat">
+<g id="body">
+<path fill="url(#coat)" d="M105 383C80 320 114 269 175 244L283 245Q296 251 299 271L265 401L137 411Q114 404 105 383Z"/>
+<path fill="url(#haunch)" d="M104 379C105 340 135 291 176 306L223 394L126 408Q112 401 104 379Z"/>
+<path fill="url(#rear)" d="M295 258C321 316 286 358 288 396L242 409L224 312Z"/>
+<path fill="url(#chest)" d="M179 254L298 254C294 300 254 335 243 358L202 344Z"/>
+<ellipse cx="239" cy="369" rx="25" ry="38" fill="url(#shadow)"/>
+<path fill="url(#leg)" d="M184 259C153 315 193 335 214 392L251 396C239 365 249 335 225 309C207 291 191 277 184 259Z"/>
+<path fill="url(#paw)" d="M253 408C253 378 290 373 297 393Q305 414 285 418Q249 421 253 408Z"/>
+<path fill="#ca9f7d" opacity=".3" d="M253 389Q268 401 262 417L245 416Z"/>
+<path fill="url(#paw)" d="M205 406C211 381 240 373 254 390C266 408 258 418 243 419L219 419Z"/>
+</g><g id="tail">
+<path fill="url(#tail)" d="M105 383C110 359 131 348 163 361C184 371 209 380 222 387Q244 395 238 414C235 424 173 425 147 418Q117 411 105 383Z"/>
+<path fill="url(#tip)" d="M105 383C110 359 131 348 163 361C142 362 125 385 126 409Q111 400 105 383Z"/>
+<path fill="url(#stripe)" d="M154 419C152 395 169 371 181 369L199 377C188 380 179 404 182 422Q164 422 154 419Z"/>
+<path fill="url(#stripe)" d="M211 422Q207 401 222 387Q244 395 238 414Q236 420 211 422Z"/>
+</g><g id="ears">
+<g transform="translate(0)">
+<path fill="url(#ear)" d="M99 65C114 58 175 96 217 123L175 183L107 151Z"/>
+<path fill="url(#lining)" d="M140 227C91 194 72 80 93 68C110 50 163 104 199 151L175 221Z"/>
+<path fill="url(#inside)" d="M133 217C88 180 70 58 104 68C122 73 153 109 166 142Q147 141 132 160L142 162Q127 172 124 191L131 186Q125 201 133 217Z"/>
+</g>
+<g transform="translate(480 0) scale(-1 1)">
+<path fill="url(#ear)" d="M99 65C114 58 175 96 217 123L175 183L107 151Z"/>
+<path fill="url(#lining)" d="M140 227C91 194 72 80 93 68C110 50 163 104 199 151L175 221Z"/>
+<path fill="url(#inside)" d="M133 217C88 180 70 58 104 68C122 73 153 109 166 142Q147 141 132 160L142 162Q127 172 124 191L131 186Q125 201 133 217Z"/>
+</g>
+</g><g id="head">
+<path fill="url(#face)" d="M139 226C135 191 159 152 197 147L189 136C222 112 259 113 292 137L285 147C326 153 349 198 341 226C311 284 172 283 139 226Z"/>
+<g transform="translate(0)">
+<path fill="url(#brow)" d="M213 122Q221 120 231 119L234 167Q224 143 213 122Z"/>
+<path fill="url(#brow)" d="M215 158Q235 178 224 196Q221 173 215 158Z"/>
+<ellipse cx="199" cy="204" rx="40" ry="19" fill="url(#glow)"/>
+<path fill="url(#mark)" d="M139 225Q148 198 184 197L193 201Q160 203 141 229Z"/>
+<path fill="none" stroke="#fff2dc" stroke-width=".48" d="M180 197.8C203 193.8 224 198.8 226.2 223"/>
+<path fill="url(#eye)" d="M180 198C203 194 224 199 226 223C221 214 209 221 199 215C188 209 194 201 180 198Z"/>
+<path fill="#c6986d" opacity=".56" d="M148 237Q170 223 208 236Q175 233 155 244Z"/></g>
+<g transform="translate(482 0) scale(-1 1)">
+<path fill="url(#brow)" d="M213 122Q221 120 231 119L234 167Q224 143 213 122Z"/>
+<path fill="url(#brow)" d="M215 158Q235 178 224 196Q221 173 215 158Z"/>
+<ellipse cx="199" cy="204" rx="40" ry="19" fill="url(#glow)"/>
+<path fill="url(#mark)" d="M139 225Q148 198 184 197L193 201Q160 203 141 229Z"/>
+<path fill="none" stroke="#fff2dc" stroke-width=".48" d="M180 197.8C203 193.8 224 198.8 226.2 223"/>
+<path fill="url(#eye)" d="M180 198C203 194 224 199 226 223C221 214 209 221 199 215C188 209 194 201 180 198Z"/>
+<path fill="#c6986d" opacity=".56" d="M148 237Q170 223 208 236Q175 233 155 244Z"/></g>
+<ellipse cx="242" cy="222" rx="26" ry="16" fill="url(#glow)"/>
+<path fill="url(#cheek)" d="M242 242C236 221 210 226 207 242C205 260 231 262 242 242C255 263 280 259 277 242C275 227 249 221 242 242Z"/>
+<path fill="url(#nose)" d="M232.5 233C231 229 254 229 252 233Q246 241 242 242Q239 241 232.5 233Z"/>
+</g></g>
+<mask id="fur-mask" mask-type="alpha" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="480" height="480">
+<use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#cat"/>
+</mask>
+<rect id="fur-texture" width="480" height="480" fill="url(#fur-grain)" mask="url(#fur-mask)"/>
+</svg>
+            </div>
+            <p class="logo-caption">360 × 360 Logo 占位图，可直接替换为正式图标</p>
+          </div>
+        </div>
+
+        <div class="highlights" aria-label="核心能力">
+          <div class="highlight">
+            <strong>桌面视口</strong>
+            <span>页面宽度、缩放与横向浏览</span>
+          </div>
+          <div class="highlight">
+            <strong>冻结窗格</strong>
+            <span>冻结表头或左侧关键列</span>
+          </div>
+          <div class="highlight">
+            <strong>键盘 + 鼠标</strong>
+            <span>为触屏补齐完整输入能力</span>
+          </div>
+          <div class="highlight">
+            <strong>页面工具</strong>
+            <span>截图、OCR、二维码与检查器</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" aria-labelledby="features-title">
+      <div class="shell">
+        <div class="section-heading">
+          <p class="eyebrow">Features</p>
+          <h2 id="features-title">为手机上的桌面网页而设计</h2>
+          <p>从打开后台系统，到编辑宽表格，再到处理登录、复制、下载和调试，常用环节都有对应的触屏交互。</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            </div>
+            <h3>桌面网页适配</h3>
+            <p>支持桌面／移动视图切换、多种页面宽度比例和 50%–150% 缩放，让未适配竖屏的系统保持可用。</p>
+          </article>
+
+          <article class="card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6 10h1M9.5 10h1M13 10h1M16.5 10h1M6 14h12"/></svg>
+            </div>
+            <h3>自绘键盘</h3>
+            <p>内置 QWERTY、符号、功能键、方向键、拼音候选、组合修饰键和可自定义快捷键，输入不必依赖系统键盘。</p>
+          </article>
+
+          <article class="card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 3l12 7-5 2 3 6-2 1-3-6-4 4z"/></svg>
+            </div>
+            <h3>鼠标模式</h3>
+            <p>跟随指针的三键胶囊支持点击、按下拖动、滚轮和双指滚动，并可配合 Ctrl、Shift、Alt、Command 使用。</p>
+          </article>
+
+          <article class="card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M3 9h18"/></svg>
+            </div>
+            <h3>冻结区域</h3>
+            <p>把表头或关键列固定为参考画面，继续浏览或横向移动页面时仍可随时对照上下文。</p>
+          </article>
+
+          <article class="card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8 12h8M12 8v8"/></svg>
+            </div>
+            <h3>页面工具</h3>
+            <p>提供截图、OCR、二维码识别、页内搜索、文字可选、正文对齐、DOM 检查器和 JSON 查看器。</p>
+          </article>
+
+          <article class="card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-2.8 8.1-7 10-4.2-1.9-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+            </div>
+            <h3>隐私与控制</h3>
+            <p>支持隐私标签页、已保存密码、广告拦截、代理和程序化弹窗阻止；所有隐私选项都由你决定是否启用。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="guide" aria-labelledby="guide-title">
+      <div class="shell">
+        <div class="section-heading">
+          <p class="eyebrow">Quick Start</p>
+          <h2 id="guide-title">四步开始使用</h2>
+          <p>常用手势都集中在地址栏、工具按钮和键盘／鼠标按钮上，熟悉后可以单手完成大部分操作。</p>
+        </div>
+
+        <div class="guide-grid">
+          <article class="step">
+            <span class="step-number">01</span>
+            <h3>打开网页</h3>
+            <p>输入网址或搜索关键词；点击地址栏标题可打开历史、标签页、收藏夹和地址结构编辑器。</p>
+          </article>
+          <article class="step">
+            <span class="step-number">02</span>
+            <h3>调整页面</h3>
+            <p>在「工具 › 视图」中切换桌面／移动视图，调整页面宽度和缩放；左右拖动地址栏也能平移宽页面。</p>
+          </article>
+          <article class="step">
+            <span class="step-number">03</span>
+            <h3>冻结对照</h3>
+            <p>按住键盘／鼠标按钮向右拖可冻结左侧，按住工具按钮向左拖可冻结右侧；向上拖可冻结上方区域。</p>
+          </article>
+          <article class="step">
+            <span class="step-number">04</span>
+            <h3>完成操作</h3>
+            <p>在键盘与鼠标模式间切换；使用截图、OCR、二维码、搜索、文字可选和检查器完成页面任务。</p>
+          </article>
+        </div>
+
+        <div class="manual-card">
+          <div>
+            <p class="eyebrow">Built-in Manual</p>
+            <h3>忘记手势时，打开应用内手册</h3>
+            <p>手册用原生控件演示每个方向的手势动作，不要求联网，也不会打断当前浏览状态。</p>
+          </div>
+          <div class="manual-points" aria-label="应用内帮助入口">
+            <div class="manual-point"><b>手册</b><span>设置 › 关于 › 手册，查看键盘、工具按钮、地址栏和密码输入框的完整手势说明。</span></div>
+            <div class="manual-point"><b>首次提示</b><span>首次启动后轻点键盘／鼠标按钮、工具按钮或地址栏，会自动弹出一次手册。</span></div>
+            <div class="manual-point"><b>兼容性测试</b><span>设置 › 关于 › 兼容性测试，可检查鼠标、修饰键和键盘输入，同时重置首次手册提示。</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="support" aria-labelledby="support-title">
+      <div class="shell">
+        <div class="section-heading">
+          <p class="eyebrow">Support</p>
+          <h2 id="support-title">遇到问题时，可以先这样排查</h2>
+          <p>应用内置的手册和兼容性测试不需要额外工具，适合先确认手势、鼠标事件和键盘输入是否正常。</p>
+        </div>
+
+        <div class="support-grid">
+          <article class="support-card">
+            <h3>查看手势手册</h3>
+            <p>了解键盘／鼠标按钮、工具按钮、地址栏和密码输入框在各个方向拖动时的行为。</p>
+            <span class="path">设置 › 关于 › 手册</span>
+          </article>
+          <article class="support-card">
+            <h3>运行兼容性测试</h3>
+            <p>检查鼠标按键、拖拽、滚轮以及 Ctrl、Shift、Alt、Command 与键盘输入的协同效果。</p>
+            <span class="path">设置 › 关于 › 兼容性测试</span>
+          </article>
+          <article class="support-card">
+            <h3>查看当前页面数据</h3>
+            <p>在页面信息的「存储」入口查看当前页面可发送的 Cookie，以及 localStorage 和 sessionStorage。</p>
+            <span class="path">工具 › 页面信息</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-title">
+      <div class="shell">
+        <div class="section-heading">
+          <p class="eyebrow">FAQ</p>
+          <h2 id="faq-title">常见问题</h2>
+          <p>关于页面适配、冻结、鼠标、密码和数据的常见疑问。</p>
+        </div>
+
+        <div class="faq-list">
+          <details>
+            <summary>怎样让桌面网站更适合手机屏幕？</summary>
+            <div class="faq-answer"><p>打开「工具 › 视图」，按网站选择桌面端或移动端视图，并调整页面宽度比例与页面缩放。宽页面可以左右拖动地址栏进行横向浏览；同一网站的视图设置会按域名保存。</p></div>
+          </details>
+          <details>
+            <summary>宽表格怎样同时查看表头和右侧数据？</summary>
+            <div class="faq-answer"><p>先调整页面宽度或缩放，然后按住键盘／鼠标按钮向右拖动冻结左侧，或按住工具按钮向左拖动冻结右侧。从任一按钮向上拖动可冻结上方表头；冻结线抓住后可以调整范围，轻点抓手可取消。</p></div>
+          </details>
+          <details>
+            <summary>鼠标模式里三个按钮怎么用？</summary>
+            <div class="faq-answer"><p>三键胶囊会跟随指针。轻点左／中／右键发送点击；按住左键或右键拖动会模拟对应按键的按下、移动和松开；按住中键上下或左右拖动可发送纵向或横向滚轮。网页区域双指上下、左右滑动也可以滚动。</p></div>
+          </details>
+          <details>
+            <summary>网页禁止选择文字时怎么办？</summary>
+            <div class="faq-answer"><p>打开「工具 › 文字可选」，解除当前页面和同源框架的选择限制，之后长按即可选择需要的文字。该操作只作用于当前页面，刷新或跳转后需要重新启用。</p></div>
+          </details>
+          <details>
+            <summary>保存的网页密码在哪里？</summary>
+            <div class="faq-answer"><p>网页提交登录表单时，应用会询问是否保存用户名和密码。已保存的密码位于「设置 › 隐私 › 已保存的密码」，保存在本应用的钥匙串中，不会出现在系统「密码」App 或 iCloud 钥匙串中。</p></div>
+          </details>
+          <details>
+            <summary>如何阻止网站自动弹出窗口？</summary>
+            <div class="faq-answer"><p>在「设置 › 隐私」中打开「阻止程序化弹出窗口」。开启后只阻止没有用户手势的 <code>window.open</code>，通过点击按钮或链接触发的弹窗仍会正常打开；关闭开关即可恢复。</p></div>
+          </details>
+          <details>
+            <summary>导出数据会包含哪些内容？</summary>
+            <div class="faq-answer"><p>导出文件包含应用设置、收藏、标签页和网站权限等内容；可选加密保存网页密码和代理凭证。浏览历史、Cookie、下载文件和剪贴板历史不在导出范围内。</p></div>
+          </details>
+          <details>
+            <summary>页面交互仍然不正常时如何反馈？</summary>
+            <div class="faq-answer"><p>请先运行「设置 › 关于 › 兼容性测试」，确认问题是页面本身、WebKit 事件差异还是手势触发。反馈时附上页面地址、操作步骤和自测结果，会更容易定位。</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy" aria-labelledby="privacy-title">
+      <div class="shell">
+        <div class="privacy-card">
+          <div>
+            <p class="eyebrow">Privacy</p>
+            <h2 id="privacy-title">浏览数据留在你的设备上</h2>
+            <p>浏览历史、标签页、收藏夹和设置默认保存在本机。你可以随时清除 Cookie、缓存或网站数据，也可以导出自己的配置。</p>
+          </div>
+          <ul class="privacy-list">
+            <li>隐私标签页使用仅存于内存的 Cookie 和网站数据，不写入历史，也不会在重启后恢复。</li>
+            <li>已保存密码存放在应用自己的钥匙串中，不写入系统「密码」App，也不进入 iCloud 钥匙串。</li>
+            <li>「设置 › 隐私」可控制广告拦截、代理和程序化弹窗阻止；程序化弹窗阻止默认关闭，避免影响登录等正常流程。</li>
+            <li>数据导出不包含浏览历史、Cookie、下载文件和剪贴板历史；包含密码时需要设置至少 8 位口令加密。</li>
+          </ul>
+        </div>
+
+        <div class="contact-card">
+          <div>
+            <h2>需要进一步帮助？</h2>
+            <p>请先在应用内打开「手册」或「兼容性测试」。如需进一步反馈，请通过 App Store 中 SRE 浏览器的开发者支持入口联系我们，并尽量附上页面地址与复现步骤。</p>
+          </div>
+          <a class="button button-primary" href="#top">返回顶部</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-row">
+      <span>© 2026 SRE 浏览器 · SRE Browser</span>
+      <nav class="footer-links" aria-label="页脚导航">
+        <a href="#features">功能</a>
+        <a href="#guide">使用帮助</a>
+        <a href="#faq">常见问题</a>
+        <a href="#privacy">隐私</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
